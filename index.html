@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanachaya Thum-ariya</title>
+<meta name="description" content="AI engineer and researcher. Projects, experience and resume.">
+<style>
+/* VOICE  a developer's home page: compact, personal, a little playful, built to be browsed on a phone
+   IDEA   a terminal-flavoured notebook: [/route] headings in corner brackets, dashed rules, live Bangkok clock, a rail line of milestones
+   PICTURE each project gets its own drawn preview (tagged text, metro map, form, waveform, heatmap, network)
+   COLOUR Personal Studio: paper/ink, deep green brand, tangerine accent once per screen; the night version of the same palette
+   TYPE   IBM Plex Sans Thai 300/400/700 (SIL OFL) for everything, Thai-safe line heights
+   LAYOUT one centred 760px column like the reference, pages switched by #home, #projects, #resume */
+@font-face{font-family:"IBM Plex Sans Thai";src:url(fonts/plexthai-thai-300.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"IBM Plex Sans Thai";src:url(fonts/plexthai-latin-300.woff2) format("woff2");font-weight:300;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Thai";src:url(fonts/plexthai-thai-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"IBM Plex Sans Thai";src:url(fonts/plexthai-latin-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans Thai";src:url(fonts/plexthai-thai-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"IBM Plex Sans Thai";src:url(fonts/plexthai-latin-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light dark;--paper:light-dark(#f7f3ec,#15130f);--surface:light-dark(#ffffff,#1f1c17);--line:light-dark(#d9cfbf,#3d362d);--ink:light-dark(#1f1b16,#f3ede3);--muted:light-dark(#675d52,#b3a898);--brand:light-dark(#0f5c4d,#5fc2a8);--on-brand:light-dark(#ffffff,#0d1f1a);--accent:light-dark(#c8601c,#f08a45);--soft:light-dark(#fbe3cf,#3b2616);--dash:1.5px dashed var(--line)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--brand)}
+h1,h2,h3,p{margin:0}
+.col{max-width:760px;margin:0 auto;padding:0 max(24px,4vw)}
+.ph{font-size:18px;vertical-align:-3px}
+/* motion and interaction layer; all off under reduced motion */
+.prog{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--brand);transform-origin:left;transform:scaleX(var(--p,0))}
+.top{position:sticky}
+.rot{display:inline-block;overflow:hidden;vertical-align:bottom;height:1.6em}
+.rot>span{display:inline-block;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.rot>span.out{transform:translateY(-110%);opacity:0}
+.rot>span.pre{transform:translateY(110%);opacity:0;transition:none}
+.ava{cursor:pointer;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.ava:hover{transform:rotate(-3deg) scale(1.03)}
+.ava:active{transform:scale(.96)}
+.ava:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.bit{position:fixed;z-index:50;width:10px;height:10px;border-radius:3px;pointer-events:none;animation:burst .9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes burst{to{transform:translate(var(--tx),var(--ty)) rotate(var(--r));opacity:0}}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rd,0s)}
+.js .rv.in{opacity:1;transform:none}
+.shot{--mx:50%;--my:50%;transform-style:preserve-3d}
+.shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%);opacity:0;transition:opacity .3s}
+.proj:hover .shot::after{opacity:1}
+.play .hl{animation:hl 1.4s ease-in-out infinite alternate;animation-delay:calc(var(--d)*-.2s)}
+@keyframes hl{from{opacity:.25}}
+.play .bar{transform-box:fill-box;transform-origin:center;animation:bar .8s ease-in-out infinite alternate;animation-delay:calc(var(--d)*-.06s)}
+@keyframes bar{from{transform:scaleY(.3)}}
+.play .cell{animation:cellp 1.6s ease-in-out infinite;animation-delay:calc(var(--d)*.12s)}
+@keyframes cellp{0%,100%{opacity:var(--o)}50%{opacity:1}}
+.play .rowi{animation:rowi .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d)*.1s)}
+@keyframes rowi{from{opacity:0;transform:translateX(-16px)}}
+.play .flow{animation:flow .8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.play .train{opacity:1;transition:opacity .2s}
+.gh.in .ghg i{animation:pop .45s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--d)*22ms)}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.ghg i{transition:transform .15s}
+.ghg i:hover{transform:scale(1.35);outline:2px solid var(--ink);outline-offset:1px}
+.mq span{transition:transform .2s}
+.mq span:hover{transform:translateY(-3px) scale(1.06)}
+.org img{transition:filter .3s,transform .3s}
+.org:hover img{transform:scale(1.06)}
+.totop{position:fixed;right:16px;bottom:24px;z-index:15;width:56px;height:56px;border:0;padding:0;border-radius:50%;background:var(--surface);box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 18%,transparent);cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(16px) scale(.9);transition:opacity .25s,transform .25s cubic-bezier(.3,1.4,.5,1),background .2s}
+.totop>svg:first-child{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.tt-track{fill:none;stroke:var(--line);stroke-width:3}
+.tt-ring{fill:none;stroke:var(--brand);stroke-width:3;stroke-linecap:round;stroke-dasharray:157.08;stroke-dashoffset:calc(157.08px * (1 - var(--p,0)))}
+.tt-arrow{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.totop:hover{background:var(--brand)}
+.totop:hover .tt-arrow{stroke:var(--on-brand);transform:translateY(-3px)}
+.totop:active{transform:scale(.92)}
+.totop:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.totop.go .tt-arrow{animation:ttgo .5s ease-in}
+@keyframes ttgo{50%{transform:translateY(-14px);opacity:0}51%{transform:translateY(14px);opacity:0}}
+.totop.on{opacity:1;transform:none}
+.totop[hidden]{display:none}
+.toast{position:fixed;left:50%;bottom:24px;z-index:40;transform:translate(-50%,24px);padding:12px 16px;border-radius:12px;background:var(--ink);color:var(--paper);font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;display:flex;gap:8px;align-items:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px)}
+.top .col{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.nav{display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:1 1 0;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav.more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)}
+.nav a{flex:none}
+.tbtn{flex:none}
+.tbtn.mode[aria-expanded=true]{box-shadow:inset 0 0 0 2px var(--brand)}
+.pop{position:absolute;right:0;top:54px;z-index:20;width:min(300px,calc(100vw - 32px));padding:16px;border-radius:14px;background:var(--surface);border:var(--dash);box-shadow:0 16px 40px color-mix(in srgb,var(--ink) 18%,transparent);animation:in .2s ease}
+.pop[hidden]{display:none}
+.pop-h{font-weight:700;font-size:18px;margin-bottom:8px}
+.pop-l{font-size:13px;color:var(--muted);margin:12px 0 8px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
+.seg button{font:inherit;font-size:14px;font-weight:700;min-height:44px;border:0;border-radius:7px;background:none;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px}
+.seg button[aria-checked=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px color-mix(in srgb,var(--ink) 15%,transparent)}
+.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:16px;padding:12px 12px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;transition:color .2s,background .2s}
+.nav a .ph{font-size:18px;transition:transform .25s}
+.nav a:hover .ph{transform:translateY(-1px) scale(1.08)}
+.nav a.on{color:var(--ink)}
+.nav a.on .ph{color:var(--brand)}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--soft);outline:none}
+@media(max-width:760px){.nav a{padding:12px 8px;font-size:14px;gap:6px}}
+@media(max-width:640px){.nav{gap:2px}.nav a{width:44px;height:44px;padding:0;justify-content:center;border-radius:12px}.nav a .ph{font-size:22px}.nav a .nl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.nav a.on{background:var(--soft)}.nav a.on .ph{color:var(--brand)}}
+@media(max-width:400px){.top .col{padding-inline:16px;gap:8px}.nav{gap:0}}
+.tbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--surface);color:var(--accent);display:grid;place-items:center;cursor:pointer;font-size:18px;box-shadow:inset 0 0 0 1px var(--line);transition:transform .4s}
+.tbtn:hover{transform:rotate(72deg)}
+.tbtn.mode{color:var(--ink)}
+.tbtn.mode:hover{transform:rotate(-20deg)}
+a.tbtn{text-decoration:none}
+.tbtn:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.view{display:none;padding-block:32px 40px}
+.view.on{display:block;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.brk{--c:light-dark(#9b9184,#8f8a84);--k:10px;--w:3.5px;display:inline-block;position:relative;font-size:24px;font-weight:700;line-height:1.35;padding:8px 16px;margin:40px 0 16px;border-radius:4px;background:light-dark(#ece5d9,#1f1d1b);color:var(--ink)}
+.brk::before{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;background:linear-gradient(var(--c),var(--c)) top left/var(--k) var(--w),linear-gradient(var(--c),var(--c)) top left/var(--w) var(--k),linear-gradient(var(--c),var(--c)) top right/var(--k) var(--w),linear-gradient(var(--c),var(--c)) top right/var(--w) var(--k),linear-gradient(var(--c),var(--c)) bottom left/var(--k) var(--w),linear-gradient(var(--c),var(--c)) bottom left/var(--w) var(--k),linear-gradient(var(--c),var(--c)) bottom right/var(--k) var(--w),linear-gradient(var(--c),var(--c)) bottom right/var(--w) var(--k);background-repeat:no-repeat}
+.big.brk{font-size:32px;margin-top:8px;--k:12px;--w:4px;padding:8px 16px}
+.sub{font-style:italic;color:var(--muted);font-size:18px;margin-bottom:24px}
+.dash{border-top:var(--dash)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:var(--dash);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s}
+.btn:hover{border-color:var(--brand);transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.btn.solid{background:var(--brand);color:var(--on-brand);border:1px solid var(--brand)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+</style>
+<header class="top">
+  <div class="col">
+    <nav class="nav" aria-label="Pages">
+      <a href="#home" data-v="home"><span class="ph ph-house" aria-hidden="true"></span><span class="nl" data-t="nav.home">Home</span></a><a href="#projects" data-v="projects"><span class="ph ph-squares-four" aria-hidden="true"></span><span class="nl" data-t="nav.projects">Projects</span></a><a href="#research" data-v="research"><span class="ph ph-flask" aria-hidden="true"></span><span class="nl" data-t="nav.research">Research</span></a><a href="#talks" data-v="talks"><span class="ph ph-presentation-chart" aria-hidden="true"></span><span class="nl" data-t="nav.talks">Talks</span></a><a href="#resume" data-v="resume"><span class="ph ph-file-text" aria-hidden="true"></span><span class="nl" data-t="nav.resume">Resume</span></a>
+    </nav>
+    <div class="row" style="gap:8px;flex-wrap:nowrap;position:relative"><button class="tbtn mode" id="setbtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="setpop" aria-label="Settings"><span class="ph ph-gear-six"></span></button><a class="tbtn" id="star" href="https://github.com/parukoko" aria-label="GitHub profile" title="GitHub"><span class="ph-fill ph-star"></span></a>
+      <div class="pop" id="setpop" role="dialog" aria-labelledby="set-h" hidden>
+        <p class="pop-h" id="set-h" data-t="set.h">Settings</p>
+        <p class="pop-l" id="set-lang" data-t="set.lang">Language</p>
+        <div class="seg" role="radiogroup" aria-labelledby="set-lang" data-k="lang"><button type="button" role="radio" data-v="en">English</button><button type="button" role="radio" data-v="th">ไทย</button></div>
+        <p class="pop-l" id="set-theme" data-t="set.theme">Theme</p>
+        <div class="seg" role="radiogroup" aria-labelledby="set-theme" data-k="theme"><button type="button" role="radio" data-v="system"><span class="ph ph-desktop"></span><span data-t="th.sys">System</span></button><button type="button" role="radio" data-v="light"><span class="ph ph-sun"></span><span data-t="th.light">Light</span></button><button type="button" role="radio" data-v="dark"><span class="ph ph-moon"></span><span data-t="th.dark">Dark</span></button></div>
+      </div>
+    </div>
+  </div>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+</header>
+<button class="totop" id="totop" type="button" aria-label="Back to top" hidden><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" class="tt-track"/><circle cx="28" cy="28" r="25" class="tt-ring" id="ttring"/></svg><svg class="tt-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<style>
+.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.ava{width:108px;height:108px;border-radius:12px;position:relative;overflow:hidden;background:var(--brand)}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}
+.ava{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--brand)}
+.name{font-size:24px;line-height:1.3}
+.handle{color:var(--muted);font-size:16px}
+.now{font-weight:700;margin-top:2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 0 var(--brand);animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.meta{color:var(--muted);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;margin-top:4px}
+.intro{margin:24px 0 0;padding-left:24px;display:grid;gap:8px;font-size:18px}
+.intro li::marker{color:var(--muted)}
+.intro li{font-weight:300;color:var(--muted);line-height:1.65}
+.intro b{font-weight:700;color:var(--ink)}
+.card{display:flex;align-items:center;gap:16px;padding:16px 16px;border:var(--dash);border-radius:12px;background:var(--surface)}
+.card .ic{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;background:var(--soft);font-size:24px;color:var(--accent);flex:none}
+.card .t{font-weight:700}
+.card .s{font-size:14px;color:var(--muted)}
+.card .btn{margin-left:auto;white-space:nowrap;flex:none}
+@media(max-width:480px){.card{flex-wrap:wrap}.card>div{flex:1 1 180px}.card .btn{margin-left:64px}}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.links{gap:12px;margin-top:16px}
+.key{--kc:light-dark(#ebe4d8,#0d0c0a);--kt:light-dark(#ffffff,#2a2620);--kb:light-dark(#fbf8f3,#1d1a16);width:60px;height:60px;display:grid;place-items:center;border-radius:16px;padding:4px;background:var(--kc);box-shadow:0 4px 0 light-dark(#cfc6b7,#000),0 8px 18px color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink);text-decoration:none;transition:transform .12s ease,box-shadow .12s ease}
+.key>span.cap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;background:linear-gradient(180deg,var(--kt),var(--kb));box-shadow:inset 0 2px 0 light-dark(#fff,#3a352d),inset 0 -2px 0 light-dark(#e2dacb,#12100d);font-size:24px}
+.key:hover{transform:translateY(-1px)}
+.key:active{transform:translateY(4px);box-shadow:0 0 0 light-dark(#cfc6b7,#000),0 2px 6px color-mix(in srgb,var(--ink) 10%,transparent)}
+.key:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.key.wide{width:auto}
+.key.wide>span.cap{padding:0 16px;font-size:14px;font-weight:700}
+.key.wide .ph{font-size:24px}
+.key .lg-svg{width:24px;height:24px}
+.mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);padding-block:4px}
+.mq .tr{display:flex;gap:16px;width:max-content;animation:mq 38s linear infinite}
+.mq.r .tr{animation-direction:reverse;animation-duration:44s}
+.mq:hover .tr{animation-play-state:paused}
+.mq span{display:flex;align-items:center;gap:8px;white-space:nowrap;font-weight:700;font-size:16px}
+.mq i{color:var(--accent);font-size:16px}
+.lg-svg{flex:none;display:block}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq{mask-image:none}.mq .tr{width:auto;flex-wrap:wrap;row-gap:8px}.mq .dup{display:none!important}}
+details.job{border-left:var(--dash);margin-left:16px;padding:0 0 16px 24px;position:relative}
+details.job::before{content:"";position:absolute;left:-7px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--brand)}
+details.job.act::before{border-color:var(--accent);background:var(--accent)}
+details.job summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-radius:8px}
+details.job summary::-webkit-details-marker{display:none}
+details.job summary:focus-visible{outline:3px solid var(--brand);outline-offset:4px}
+.lg{width:64px;height:48px;border-radius:10px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);padding:4px}
+.lg img{max-width:52px;max-height:36px;width:auto;height:auto;object-fit:contain;display:block}
+.orgs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
+.org{height:64px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;padding:8px;transition:transform .2s}
+.org:hover{transform:translateY(-2px)}
+.org img{max-width:100%;max-height:46px;width:auto;height:auto;object-fit:contain;display:block}
+.org.fill{background:#ff001d;border-color:#ff001d}
+.orgs-h{font-size:14px;color:var(--muted);margin-top:24px}
+@media(max-width:560px){.orgs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.jt{font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:13px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.badge.a{border-color:var(--brand);color:var(--brand)}
+.jr{font-size:14px;color:var(--muted)}
+.jd{font-size:13px;color:var(--muted);text-align:right;display:flex;align-items:center;gap:8px}
+.jd .ph{transition:transform .25s}
+details[open] .jd .ph{transform:rotate(180deg)}
+details.job ul{margin:4px 0 0;padding-left:16px;color:var(--ink);display:grid;gap:8px;font-size:16px}
+@media(max-width:560px){details.job summary{grid-template-columns:64px minmax(0,1fr)}.jd{grid-column:2;text-align:left}}
+.rail{position:relative;height:250px;margin-top:8px}
+.rail svg{position:absolute;inset:0;width:100%;height:100%}
+.rail text{font-family:inherit;paint-order:stroke;stroke:var(--paper);stroke-width:5px}
+.stn{cursor:pointer}.stn:focus{outline:none}
+.tip{position:absolute;z-index:2;width:min(250px,80%);padding:12px 12px;border-radius:10px;background:var(--surface);border:var(--dash);font-size:14px;line-height:1.5;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block}
+@media(max-width:620px){.rail{height:520px}}
+.gh{border-block:var(--dash);padding:16px 0 16px}
+.ghm{display:grid;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:8px;margin-left:0}
+.ghg{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);gap:4px}
+.ghg i{display:block;aspect-ratio:1;border-radius:4px;background:var(--c0)}
+.gh{--c0:light-dark(#e9e2d6,#26221c);--c1:light-dark(#b9dccf,#1f4a40);--c2:light-dark(#6fb6a1,#2f7a68);--c3:light-dark(#2f8a72,#4aa58d);--c4:light-dark(#0f5c4d,#7fe0c4)}
+.ghg i.c1,.ghl i.c1{background:var(--c1)}.ghg i.c2,.ghl i.c2{background:var(--c2)}.ghg i.c3,.ghl i.c3{background:var(--c3)}.ghg i.c4,.ghl i.c4{background:var(--c4)}.ghl i.c0{background:var(--c0)}
+.ghg i.pad{visibility:hidden}
+.ght{margin-top:12px;font-size:18px}
+.ghl{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:14px;color:var(--muted);margin-top:4px}
+.ghl i{width:14px;height:14px;border-radius:3px;display:block}
+.connect{text-align:center;margin-top:40px}
+.connect h2{font-size:24px}
+.connect p{color:var(--muted);margin:8px 0 16px}
+.connect .row{justify-content:center}
+</style>
+<main>
+<section class="view col" id="v-home" aria-label="Home">
+  <div class="prof">
+    <div class="ava" id="ava" role="button" tabindex="0" aria-label="Say hi"><img src="avatar.webp" width="320" height="320" alt="Tanachaya smiling by a lake in the Japanese Alps"></div>
+    <div>
+      <h1 class="name">Tanachaya <span style="white-space:nowrap">Thum-ariya</span></h1>
+      <p class="handle">@parukoko</p>
+      <p class="now"><span class="pulse"></span><span class="rot" aria-live="off"><span id="rot">AI Researcher at JAIST</span></span></p>
+      <p class="meta"><span><span class="ph ph-map-pin"></span> <span data-t="loc">Bangkok, Thailand</span></span><span><span class="ph ph-clock"></span> <span class="clock">--:--:--</span> ICT</span></p>
+    </div>
+  </div>
+  <ul class="intro">
+    <li data-t="i1">Interested in <b>AI that ends up being used</b>, and still <b>learning</b> both the modelling and the engineering side.</li>
+    <li data-t="i2">Currently doing NER research at <b>JAIST</b>. Before that, I worked on medical AI at <b>NECTEC</b>.</li>
+    <li data-t="i3">I like taking the time to <b>understand a problem</b> properly, and I <b>care</b> about doing the work well.</li>
+  </ul>
+  <p class="orgs-h" data-t="orgs">Worked and competed with</p>
+  <div class="orgs" id="orgs"></div>
+  <div class="dash" style="margin-top:24px"></div>
+  <div style="display:grid;gap:12px;margin-top:24px">
+    <div class="card"><span class="ic"><span class="ph-fill ph-briefcase"></span></span><div><p class="t" data-t="open.t">Open to new-grad roles</p><p class="s" data-t="open.s">AI, AI application and research engineering · from 2027</p></div><a class="btn solid" href="#contact" data-t="hire">Hire me</a></div>
+  </div>
+  <div class="links">
+    <a class="key wide" href="mailto:tomoriyaa@gmail.com"><span class="cap"><span class="ph ph-envelope-simple"></span><span data-t="email">Email me</span></span></a>
+    <a class="key" href="https://github.com/parukoko" aria-label="GitHub"><span class="cap" id="k-gh"></span></a>
+    <a class="key" href="https://linkedin.com/in/tanachaya-thum-ariya" aria-label="LinkedIn"><span class="cap" id="k-li"></span></a>
+    <a class="key" href="#resume" aria-label="Resume"><span class="cap"><span class="ph-fill ph-file-arrow-down"></span></span></a>
+  </div>
+
+  <h2 class="brk" data-t="h.skills">My Skills</h2>
+  <div class="mq"><div class="tr" id="mq1"></div></div>
+  <div class="mq r"><div class="tr" id="mq2"></div></div>
+
+  <h2 class="brk" data-t="h.work">Work Experience</h2>
+  <div id="jobs"></div>
+
+  <h2 class="brk" data-t="h.gh">GitHub Activity</h2>
+  <div class="gh" id="gh">
+    <div class="ghm" id="ghm"></div>
+    <div class="ghg" id="ghg" role="img"></div>
+    <p class="ght" id="ght"></p>
+    <div class="ghl"><span data-t="less">Less</span><i class="c0"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><span data-t="more2">More</span></div>
+  </div>
+
+  <h2 class="brk" data-t="h.journey">Journey</h2>
+  <p class="sub" style="font-size:16px;margin-bottom:8px" data-t="tap">Tap a station.</p>
+  <div class="rail" id="rail" role="img" aria-label="Milestones: KMITL 2023, network design and teaching 2024, Super AI Engineer 2025, NECTEC 2025, JAIST 2026 where I am now, graduation 2027 next."></div>
+
+  <h2 class="brk" data-t="h.projects">My Projects</h2>
+  <div id="feat"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:8px"><a class="btn" href="#projects"><span data-t="more">More projects</span> <span class="ph ph-arrow-right"></span></a></div>
+
+<style>
+.art-roles{display:grid;gap:0;border-top:var(--dash)}
+.ar{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:var(--dash);align-items:start}
+.ar .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-size:20px}
+.ar b{display:block;font-size:16px}
+.ar p{font-size:14px;color:var(--muted)}
+.ar a{font-weight:700;font-size:14px;text-decoration:none}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.gi{position:relative;margin:0;border:0;padding:0;border-radius:12px;overflow:hidden;background:#fff;aspect-ratio:3/4;cursor:zoom-in;box-shadow:0 0 0 1px var(--line);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.gi img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.gi.fill img{object-fit:cover}
+.gi:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 0 0 1px var(--line),0 14px 28px color-mix(in srgb,var(--ink) 16%,transparent)}
+.gi:hover img{transform:scale(1.05)}
+.gi:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.gi span{position:absolute;left:8px;bottom:8px;right:8px;font-size:13px;font-weight:700;color:#fff;background:rgba(20,18,15,.72);padding:4px 8px;border-radius:8px;text-align:left;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.gi:hover span,.gi:focus-visible span{opacity:1;transform:none}
+@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gi span{opacity:1;transform:none}}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(12,11,9,.86);display:grid;place-items:center;padding:24px;animation:in .25s ease}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(720px,100%);display:grid;gap:12px;justify-items:center}
+.lb img{max-width:100%;max-height:72vh;border-radius:12px;background:#fff;animation:zin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes zin{from{transform:scale(.92);opacity:0}}
+.lb figcaption{color:#f3ede3;font-size:16px;text-align:center}
+.lb .x,.lb .nv{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.lb .x{top:16px;right:16px}.lb .nv.p{left:16px;top:50%;transform:translateY(-50%)}.lb .nv.n{right:16px;top:50%;transform:translateY(-50%)}
+@media(max-width:600px){.lb .nv{top:auto!important;bottom:24px;transform:none!important}.lb .nv.p{left:calc(50% - 64px)}.lb .nv.n{right:calc(50% - 64px)}}
+.lb button:focus-visible{outline:3px solid var(--accent)}
+</style>
+  <h2 class="brk" data-t="h.art">Art &amp; Design</h2>
+  <p class="sub" style="font-size:16px" data-t="art.sub">Outside research, I draw and design for camps and my lab.</p>
+  <div class="art-roles" id="artroles"></div>
+  <div class="gal" id="gal"></div>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork" hidden><button class="x" type="button" id="lbx" aria-label="Close">×</button><button class="nv p" type="button" id="lbp" aria-label="Previous">‹</button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure><button class="nv n" type="button" id="lbn" aria-label="Next">›</button></div>
+
+  <div class="connect" id="contact">
+    <h2 data-t="connect">Let’s Connect</h2>
+    <p data-t="connect.p">Happy to talk with recruiters, researchers and fellow builders, in Thai or English.</p>
+    <div class="row">
+      <button class="btn" type="button" id="copy"><span class="ph ph-envelope-simple"></span><span id="copytx">tomoriyaa@gmail.com</span></button>
+      <a class="btn" href="https://github.com/parukoko"><span class="ph ph-github-logo"></span>GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/tanachaya-thum-ariya"><span class="ph ph-linkedin-logo"></span>LinkedIn</a>
+      <a class="btn" href="#resume"><span class="ph ph-file-text"></span><span data-t="nav.resume">Resume</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.proj{padding:24px 0;border-bottom:var(--dash)}
+.shot{aspect-ratio:16/8.5;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface);position:relative;transition:transform .35s ease,box-shadow .35s ease}
+.proj:hover .shot{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 14px 30px color-mix(in srgb,var(--ink) 14%,transparent)}
+.shot svg{position:absolute;inset:0;width:100%;height:100%}
+.shot .stat{position:absolute;left:12px;top:10px;font-size:13px;font-weight:700;padding:2px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.proj h3{font-size:18px;margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.proj h3 .ph-fill{color:var(--accent);font-size:18px}
+.role{font-size:13px;color:var(--muted);margin-bottom:12px}
+.mini{min-height:44px;padding:4px 12px;font-size:14px}
+.proj p.d{margin:12px 0 12px;font-size:16px}
+.tech{font-size:14px;font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:1px 8px;border-radius:6px;border:var(--dash);background:var(--surface)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.filters button{font:inherit;font-weight:700;font-size:14px;min-height:44px;padding:8px 16px;border-radius:999px;border:var(--dash);background:var(--surface);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--brand);color:var(--on-brand);border:1px solid var(--brand)}
+.filters button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.proj.hide{display:none}
+</style>
+<section class="view col" id="v-projects" aria-label="Projects">
+  <h1 class="brk big">/projects</h1>
+  <p class="sub" data-t="proj.sub">Things I’ve built. Team projects say which part was mine.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+  <div id="all"></div>
+  <div class="row" style="justify-content:space-between;margin-top:24px"><a class="btn" href="#home"><span class="ph ph-arrow-left"></span><span data-t="back">Back to Home</span></a><a class="btn" href="#research"><span data-t="nav.research">Research</span> <span class="ph ph-arrow-right"></span></a></div>
+</section>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:var(--dash)}
+.figs div{padding:16px 16px}
+.figs div:nth-child(odd){border-right:var(--dash)}
+.figs div:nth-child(n+3){border-top:var(--dash)}
+.figs b{display:block;font-size:clamp(30px,6vw,40px);line-height:1.2}
+.figs b.ac{color:var(--accent)}
+.figs span{font-size:14px;color:var(--muted)}
+.term{margin-top:24px;border:var(--dash);border-radius:12px;background:var(--surface);overflow:hidden}
+.term .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:var(--dash);flex-wrap:wrap}
+.term .fn{color:var(--accent);font-weight:700}
+.tabs{display:flex;gap:4px}
+.tabs button{font:inherit;font-weight:700;font-size:14px;background:none;border:0;color:var(--muted);padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--brand)}
+.pane{padding:16px 16px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:90px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:16px}
+.bar .tk{height:22px;background:var(--soft);border-radius:6px;overflow:hidden}
+.bar .fl{height:100%;background:var(--accent);border-radius:6px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar .v{text-align:right;font-weight:700;white-space:nowrap}
+.note{font-size:14px;color:var(--muted);margin-top:16px}
+.fix{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;border-top:var(--dash);font-size:16px}
+.fix:first-child{border-top:0}
+.fix .n{font-weight:700;color:var(--accent)}
+.fix b{display:block}
+</style>
+<section class="view col" id="v-research" aria-label="Research">
+  <h1 class="brk big">/research</h1>
+  <p class="sub" data-t="r.sub">ELFNER: discrete flow-matching NER for scientific papers, JAIST 2026.</p>
+  <p style="font-size:18px;margin-bottom:16px" data-t="r.p">SciBERT predicts every BIO tag at once, then refines all of them over K steps instead of tagging left to right. I built it, then dug into why it still misses some entities.</p>
+  <div class="figs" id="figs">
+    <div><b class="ac" data-n="0.6853">0.6853</b><span data-t="f1">SciREX F1</span></div>
+    <div><b data-n="0.8025">0.8025</b><span data-t="f2">IoU-based mention F1</span></div>
+    <div><b data-n="22.4" data-s="%">22.4%</b><span data-t="f3">of gold entities never found</span></div>
+    <div><b data-n="15">15</b><span data-t="f4">experiments across SciREX, SciERC, SciER</span></div>
+  </div>
+  <div class="term">
+    <div class="hd"><span class="fn"><span class="ph ph-gear-six"></span> ~/elfner/findings</span>
+      <div class="tabs" role="tablist" aria-label="Findings">
+        <button role="tab" id="t-k" aria-selected="true" aria-controls="p-k" data-t="tk">K steps</button>
+        <button role="tab" id="t-m" aria-selected="false" aria-controls="p-m" data-t="tm">Misses</button>
+        <button role="tab" id="t-f" aria-selected="false" aria-controls="p-f" data-t="tf">Fixes</button>
+      </div>
+    </div>
+    <div class="pane" role="tabpanel" id="p-k" aria-labelledby="t-k">
+      <div class="bars">
+        <div class="bar"><span>K = 1</span><div class="tk"><div class="fl" data-w="71.7"></div></div><span class="v">0.717 F1</span></div>
+        <div class="bar"><span>K = 60</span><div class="tk"><div class="fl" data-w="74.1"></div></div><span class="v">0.741 F1</span></div>
+      </div>
+      <p class="note" data-t="nk">Going from 1 to 60 steps removed about 2,900 false positives and added about 1,500, while true positives rose by only 175. Refinement is a precision effect. It converges by K = 500.</p>
+    </div>
+    <div class="pane" role="tabpanel" id="p-m" aria-labelledby="t-m" hidden>
+      <div class="bars">
+        <div class="bar"><span>Material</span><div class="tk"><div class="fl" data-w="32.2"></div></div><span class="v">32.2%</span></div>
+        <div class="bar"><span>Task</span><div class="tk"><div class="fl" data-w="27.8"></div></div><span class="v">27.8%</span></div>
+        <div class="bar"><span>Method</span><div class="tk"><div class="fl" data-w="19.6"></div></div><span class="v">19.6%</span></div>
+      </div>
+      <p class="note" data-t="nm">Share of gold entities missed at both K = 1 and K = 60. Span length (2.30 vs 2.31 words) and chunk edges (2.5% of misses) were ruled out. What’s left: common words used in a technical sense, and rare abbreviations.</p>
+    </div>
+    <div class="pane" role="tabpanel" id="p-f" aria-labelledby="t-f" hidden>
+      <div class="fix"><span class="n">1</span><div data-t="x1"><b>Decode-time logit bias</b>Every bias value scored below the default.</div></div>
+      <div class="fix"><span class="n">2</span><div data-t="x2"><b>Oversampling Material and Task</b>95% of chunks already had them, so it overfit.</div></div>
+      <div class="fix"><span class="n">3</span><div data-t="x3"><b>Loss reweighting</b>No overfitting, and no real effect.</div></div>
+      <div class="fix"><span class="n">4</span><div data-t="x4"><b>Gazetteer flags, binary and smoothed</b>The flag was already on for 81–96% of misses. The gap is context ambiguity, not vocabulary.</div></div>
+      <p class="note" data-t="nf">Replicated on all three benchmarks. Along the way I found SciREX labels the same phrase two different ways within one paper.</p>
+    </div>
+  </div>
+  <div class="row" style="justify-content:space-between;margin-top:24px"><a class="btn" href="#home"><span class="ph ph-arrow-left"></span><span data-t="back">Back to Home</span></a><a class="btn" href="#talks"><span data-t="nav.talks">Talks</span> <span class="ph ph-arrow-right"></span></a></div>
+</section>
+
+<style>
+.talk{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;padding:24px 0;border-bottom:var(--dash);align-items:start}
+.thumb{aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line);background:var(--surface);position:relative;overflow:hidden}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.talk h3{font-size:18px;line-height:1.35}
+.talk .w{font-size:14px;color:var(--muted);margin:2px 0 8px}
+.talk p.d{font-size:16px;margin-bottom:12px}
+@media(max-width:560px){.talk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view col" id="v-talks" aria-label="Talks">
+  <h1 class="brk big">/talks</h1>
+  <p class="sub" data-t="talks.sub">Slides and presentations.</p>
+  <div id="talklist"></div>
+  <div class="row" style="justify-content:space-between;margin-top:24px"><a class="btn" href="#home"><span class="ph ph-arrow-left"></span><span data-t="back">Back to Home</span></a><a class="btn" href="#resume"><span data-t="nav.resume">Resume</span> <span class="ph ph-arrow-right"></span></a></div>
+</section>
+
+<style>
+.cv{margin-top:16px;border:var(--dash);border-radius:12px;padding:16px;background:var(--surface)}
+.cv img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 2px 10px color-mix(in srgb,var(--ink) 10%,transparent)}
+</style>
+<section class="view col" id="v-resume" aria-label="Resume">
+  <h1 class="brk big">/resume</h1>
+  <p class="sub" data-t="cv.sub">My resume. Preview it here, or open the PDF.</p>
+  <div class="row"><a class="btn solid" href="resume.pdf" target="_blank" rel="noopener"><span class="ph ph-file-pdf"></span><span data-t="pdf">Open PDF</span></a><button class="btn" type="button" id="copy2"><span class="ph ph-envelope-simple"></span><span data-t="copyemail">Copy email</span></button></div>
+  <div class="cv"><img src="resume.webp" width="910" height="1287" alt="Resume of Tanachaya Thum-ariya, AI Engineer: education at KMITL, research at JAIST and NECTEC, Super AI Engineer wins, projects and skills." loading="lazy"></div>
+  <div class="row" style="margin-top:24px"><a class="btn" href="#home"><span class="ph ph-arrow-left"></span><span data-t="back">Back to Home</span></a></div>
+</section>
+</main>
+
+<style>
+.foot{text-align:center;padding:32px 24px 40px;border-top:var(--dash);margin-top:12px}
+.foot .q{font-style:italic;color:var(--muted)}
+.foot .m{font-weight:700;margin:12px 0 8px}
+.foot .c{color:var(--muted);font-size:14px;letter-spacing:.04em}
+</style>
+<footer class="foot">
+  <p class="q" data-t="quote">“Build it, test it honestly, then make it useful.”</p>
+  <p class="m"><span data-t="made">Designed &amp; built in Bangkok</span> <span class="ph-fill ph-heart" style="color:var(--accent)"></span></p>
+  <p class="c">2026 · Set in IBM Plex Sans Thai</p>
+  <p class="c"><span class="clock">--:--:--</span> ICT</p>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* theme toggle, remembered per browser */
+const root=document.documentElement;
+let theme='system';
+try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')theme=t;}catch(e){}
+const applyTheme=()=>{if(theme==='system')delete root.dataset.theme;else root.dataset.theme=theme;};
+applyTheme();
+
+/* live Bangkok clock */
+const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+const tick=()=>document.querySelectorAll('.clock').forEach(c=>c.textContent=fmt.format(new Date()));
+tick();setInterval(tick,1000);
+
+/* skills marquee */
+/* logos: Simple Icons (CC0), brand colours; dark marks fall back to ink */
+const LOGO={"pytorch":["#EE4C2C","M12.005 0L4.952 7.053a9.865 9.865 0 000 14.022 9.866 9.866 0 0014.022 0c3.984-3.9 3.986-10.205.085-14.023l-1.744 1.743c2.904 2.905 2.904 7.634 0 10.538s-7.634 2.904-10.538 0-2.904-7.634 0-10.538l4.647-4.646.582-.665zm3.568 3.899a1.327 1.327 0 00-1.327 1.327 1.327 1.327 0 001.327 1.328A1.327 1.327 0 0016.9 5.226 1.327 1.327 0 0015.573 3.9z","PyTorch"],"tensorflow":["#FF6F00","M1.292 5.856L11.54 0v24l-4.095-2.378V7.603l-6.168 3.564.015-5.31zm21.43 5.311l-.014-5.31L12.46 0v24l4.095-2.378V14.87l3.092 1.788-.018-4.618-3.074-1.756V7.603l6.168 3.564z","TensorFlow"],"huggingface":["","M1.4446 11.5059c0 1.1021.1673 2.1585.4847 3.1563-.0378-.0028-.0691-.0058-.1058-.0058-.4209 0-.8015.16-1.0704.4512-.3454.3737-.4984.8335-.4316 1.293a1.576 1.576 0 0 0 .2148.5978c-.2319.1864-.4018.4456-.4844.7578-.0646.2448-.131.7543.2149 1.2794a1.4552 1.4552 0 0 0-.0625.1055c-.208.3923-.2207.8372-.0371 1.25.2783.6258.9696 1.1175 2.3126 1.6467.8356.3292 1.5988.5411 1.6056.543 1.1046.2847 2.104.4277 2.969.4277 1.4173 0 2.4754-.3849 3.1525-1.1446 1.538.2651 2.791.1403 3.592.006.6773.7555 1.7332 1.1387 3.1467 1.1387.8649 0 1.8643-.143 2.969-.4278.0068-.0019.77-.2138 1.6056-.543 1.343-.5292 2.0343-1.0208 2.3126-1.6466.1836-.4129.171-.8577-.037-1.25a1.4685 1.4685 0 0 0-.0626-.1056c.346-.525.2795-1.0346.2149-1.2793-.0826-.3122-.2525-.5714-.4844-.7579.11-.1816.1831-.3788.2148-.5977.0669-.4595-.0862-.9193-.4316-1.293-.2688-.2913-.6495-.4513-1.0704-.4513-.0209 0-.0376.0008-.0588.0018.3162-.9966.4846-2.0518.4846-3.1523 0-5.807-4.7362-10.5144-10.5789-10.5144-5.8426 0-10.5788 4.7073-10.5788 10.5144Zm10.5788-9.4831c5.2727 0 9.5476 4.246 9.5476 9.483a9.4201 9.4201 0 0 1-.2696 2.2365c-.0039-.0047-.0079-.011-.0117-.0156-.274-.3255-.6679-.5059-1.1075-.5059-.352 0-.714.1155-1.0763.3438-.2403.1517-.5058.422-.7793.7598-.2534-.3492-.608-.5832-1.0137-.6465a1.5174 1.5174 0 0 0-.2344-.0176c-.9263 0-1.4828.7993-1.6935 1.5177-.1046.2426-.6065 1.3482-1.3614 2.0978-1.1681 1.1601-1.4458 2.3534-.8396 3.6382-.843.1029-1.5836.0927-2.365-.006.5906-1.212.3626-2.4388-.8426-3.6322-.755-.7496-1.2568-1.8552-1.3614-2.0978-.2107-.7184-.7673-1.5177-1.6935-1.5177-.078 0-.1568.0054-.2344.0176-.4057.0633-.7604.2973-1.0137.6465-.2735-.3379-.539-.6081-.7794-.7598-.3622-.2283-.7243-.3438-1.0762-.3438-.4266 0-.8094.171-1.0821.4786a9.4208 9.4208 0 0 1-.2598-2.1936c0-5.237 4.2749-9.483 9.5475-9.483zM8.6443 7.0036c-.4838.0043-.9503.2667-1.1934.7227-.3536.6633-.1006 1.4873.5645 1.84.351.1862.4883-.5261.836-.6485.3107-.1095.841.399 1.0078.086.3536-.6634.1025-1.4874-.5625-1.84a1.3659 1.3659 0 0 0-.6524-.1602Zm6.8403 0c-.2199-.002-.4426.05-.6504.1602-.665.3526-.9181 1.1766-.5645 1.84.1669.313.6971-.1955 1.0079-.086.3476.1224.4867.8347.838.6485.6649-.3527.916-1.1767.5624-1.84-.243-.456-.7096-.7184-1.1934-.7227Zm-9.7565 1.418a.8768.8768 0 0 0-.877.877c0 .4846.3925.877.877.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zm12.6434 0c-.4845 0-.879.3925-.879.877 0 .4846.3945.877.879.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zM8.7927 11.459c-.179-.003-.2793.1107-.2793.416 0 .8097.3874 2.125 1.4279 2.924.207-.7123 1.3453-1.2832 1.5079-1.2012.2315.1167.2191.4417.6074.7266.3884-.285.374-.6098.6056-.7266.1627-.082 1.3009.4889 1.5079 1.2012 1.0404-.799 1.4278-2.1144 1.4278-2.924 0-1.2212-1.583.6402-3.5413.6485-1.4686-.0061-2.7266-1.0558-3.2639-1.0645zM4.312 14.4768c.5792.365 1.6964 2.2751 2.1056 3.0177.1371.2488.371.3536.582.3536.4188 0 .7465-.4138.0391-.9395-1.0636-.791-.6914-2.0846-.1836-2.1642a.4302.4302 0 0 1 .0664-.004c.4616 0 .666.7892.666.7892s.5959 1.4898 1.6213 2.508c.942.9356 1.062 1.703.4961 2.6661-.0164-.004-.0159.0236-.1484.2149-.1853.2673-.4322.4688-.7188.6152-.5062.2269-1.1397.2696-1.7833.2696-1.037 0-2.1017-.1824-2.6975-.336-.0293-.0075-3.6505-.9567-3.1916-1.8224.0771-.1454.2033-.2031.3633-.2031.6463 0 1.823.9551 2.3283.9551.113 0 .196-.0865.2285-.2031.2249-.8045-3.2787-1.0522-2.9846-2.1642.0519-.1967.193-.2757.3907-.2754.854 0 2.7704 1.4923 3.172 1.4923.0307 0 .0525-.0085.0645-.0274.2012-.3227.1096-.5865-1.3087-1.4395-1.4182-.8533-2.4315-1.329-1.8653-1.9416.0651-.0707.1574-.1015.2695-.1015.8611.0002 2.8948 1.84 2.8948 1.84s.5487.5683.8809.5683c.0762 0 .1416-.0315.1855-.1054.2355-.3946-2.1858-2.2183-2.3224-2.971-.0926-.51.0641-.7676.3555-.7676-.0006.008.1701-.0285.4942.1759zm16.2257.5918c-.1366.7526-2.5579 2.5764-2.3224 2.9709.044.074.1092.1055.1855.1055.3321 0 .881-.5684.881-.5684s2.0336-1.8397 2.8947-1.84c.1121 0 .2044.0308.2695.1016.5662.6125-.447 1.0882-1.8653 1.9415-1.4183.853-1.51 1.1168-1.3087 1.4396.012.0188.0337.0273.0644.0273.4016 0 2.3181-1.4923 3.1721-1.4923.1977-.0002.3388.0787.3907.2754.294 1.112-3.2095 1.3597-2.9846 2.1642.0325.1166.1156.2032.2285.2032.5054 0 1.682-.9552 2.3283-.9552.16 0 .2862.0577.3633.2032.459.8656-3.1623 1.8149-3.1916 1.8224-.5958.1535-1.6605.336-2.6975.336-.6351 0-1.261-.0409-1.7638-.2599-.2949-.1472-.5488-.3516-.7383-.625-.0411-.0682-.1026-.1476-.1426-.205-.5726-.9679-.455-1.7371.4903-2.676 1.0254-1.0182 1.6212-2.508 1.6212-2.508s.2044-.7891.666-.7891a.4318.4318 0 0 1 .0665.0039c.5078.0796.88 1.3732-.1836 2.1642-.7074.5257-.3797.9395.039.9395.211 0 .445-.1047.5821-.3535.4092-.7426 1.5264-2.6527 2.1056-3.0178.5588-.3524.99-.1816.8497.5918z","Hugging Face"],"nvidia":["#76B900","M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952a6.016 6.016 0 0 0-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964c-.37 0-.733-.035-1.095-.097v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.936-6.492-5.936z","NVIDIA"],"onnx":["#005CED","M23.0325 11.2963c-.0503 0-.1006 0-.1508.0126l-4.021-7.4387c.0754-.1383.1131-.289.1131-.4524 0-.5403-.4398-.9675-.9675-.9675-.2765 0-.5278.113-.7037.3015L9.286 1.156C9.2357.6785 8.821.3016 8.3184.3016c-.5277 0-.9675.4398-.9675.9675 0 .1634.0377.3141.113.4524l-6.245 8.9591c-.0753-.0251-.1633-.0377-.2513-.0377-.5403 0-.9675.4398-.9675.9676 0 .5403.4398.9675.9675.9675h.0377l3.3676 8.3309c-.0503.1257-.088.2639-.088.402 0 .5404.4398.9676.9676.9676.2764 0 .5277-.113.7036-.3015l10.1152.9926c.1005.4273.49.7288.9424.7288.5403 0 .9676-.4398.9676-.9675 0-.2388-.088-.465-.2262-.6283l5.1141-8.8712c.0503.0126.1005.0126.1634.0126.5403 0 .9675-.4398.9675-.9676 0-.5403-.4272-.98-.9675-.98zM17.2272 4.021c.1131.1508.2765.264.4524.3267l-1.533 11.5728c-.1005.0252-.1885.0503-.2764.1005L7.4513 8.708c.0251-.0754.0377-.1634.0377-.2514 0-.0628-.0126-.1256-.0126-.1884zm4.8754 8.5068l-5.177 3.556a1.105 1.105 0 0 0-.1256-.0753L18.3455 4.335h.0126l3.9456 7.288c-.1508.1759-.2388.3895-.2388.6408 0 .1005.0126.1885.0377.2638zM6.3832 7.5016c-.4649.0754-.8293.4775-.8293.955v.0628l-3.4555 2.0481 5.378-7.7026zm.3519 1.91c.1256-.0252.2513-.088.3518-.1634l8.356 7.2628c-.0377.113-.0628.2262-.0628.3518v.0503l-9.311 3.845c-.1382-.201-.3518-.3518-.6031-.402zm8.8963 8.1172c.1257.1382.3016.2513.5026.289l.465 4.046c-.201.1006-.3519.264-.4524.4524l-9.8136-.955zm1.1435.2136c.3267-.1633.5403-.49.5403-.867 0-.088-.0126-.1634-.0377-.2513l4.7372-3.2545-4.8 8.331zm.2513-14.3497l-9.889 4.31-.1131-.0755 1.2565-5.3906h.0377c.3393 0 .6409-.1759.8168-.4397l7.891 1.5706zM1.935 11.6105c0-.0629-.0126-.1257-.0126-.1885l3.9079-2.2995c.0754.0754.1633.1508.2638.201L4.8252 20.243l-3.2043-7.9036c.1885-.176.3142-.4398.3142-.7288Z","ONNX"],"opencv":["#5C3EE8","M11.8992.8525C8.735.8525 6.17 3.4175 6.17 6.5817c0 2.102 1.1321 3.9398 2.8198 4.9366l1.6412-2.7849c.0411-.0699.0176-.1593-.0495-.2048-.6233-.4227-1.0328-1.137-1.0328-1.947 0-1.298 1.0524-2.3504 2.3505-2.3504 1.2981 0 2.3505 1.0524 2.3505 2.3505 0 .8098-.4095 1.5242-1.0328 1.947-.0671.0454-.0907.1348-.0495.2047l1.6414 2.785c1.6878-.9969 2.8199-2.8346 2.8199-4.9367 0-3.1642-2.5653-5.7292-5.7295-5.7292zm-6.17 10.8366C2.565 11.6891 0 14.2541 0 17.4183c0 3.1642 2.565 5.7292 5.7292 5.7292 3.1798 0 5.8074-2.6995 5.7275-5.8762H8.2313c-.0847 0-.1513.0717-.1519.1564-.0082 1.266-1.0644 2.3411-2.3502 2.3411-1.2981 0-2.3505-1.0524-2.3505-2.3505 0-1.2982 1.0524-2.3505 2.3505-2.3505.34 0 .663.0724.9547.2022.0713.0318.1566.0077.1962-.0595l1.6464-2.7935c-.8273-.4636-1.7815-.7279-2.7973-.7279zm15.4424.7614l-1.6366 2.7878c-.041.07-.0172.1594.05.2048.624.4217 1.0348 1.1354 1.0363 1.9452.0022 1.298-1.0483 2.352-2.3465 2.3542-1.298.0023-2.3523-1.0482-2.3545-2.3462-.0015-.8098.4068-1.5248 1.0294-1.9486.067-.0457.0905-.1353.0492-.2051l-1.6464-2.7818c-1.6859.9998-2.8146 2.8394-2.811 4.9415.0056 3.1641 2.575 5.7248 5.7393 5.7192 3.1641-.0054 5.7246-2.575 5.7192-5.7392-.0037-2.1022-1.139-3.938-2.8284-4.9318z","OpenCV"],"python":["#3776AB","M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z","Python"],"cplusplus":["#00599C","M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z","C++"],"typescript":["#3178C6","M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z","TypeScript"],"react":["#61DAFB","M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z","React"],"fastapi":["#009688","M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896","FastAPI"],"nestjs":["#E0234E","M14.131.047c-.173 0-.334.037-.483.087.316.21.49.49.576.806.007.043.019.074.025.117a.681.681 0 0 1 .013.112c.024.545-.143.614-.26.936-.18.415-.13.861.086 1.22a.74.74 0 0 0 .074.137c-.235-1.568 1.073-1.803 1.314-2.293.019-.428-.334-.713-.613-.911a1.37 1.37 0 0 0-.732-.21zM16.102.4c-.024.143-.006.106-.012.18-.006.05-.006.112-.012.161-.013.05-.025.1-.044.149-.012.05-.03.1-.05.149l-.067.142c-.02.025-.031.05-.05.075l-.037.055a2.152 2.152 0 0 1-.093.124c-.037.038-.068.081-.112.112v.006c-.037.031-.074.068-.118.1-.13.099-.278.173-.415.266-.043.03-.087.056-.124.093a.906.906 0 0 0-.118.099c-.043.037-.074.074-.111.118-.031.037-.068.08-.093.124a1.582 1.582 0 0 0-.087.13c-.025.05-.043.093-.068.142-.019.05-.037.093-.05.143a2.007 2.007 0 0 0-.043.155c-.006.025-.006.056-.012.08-.007.025-.007.05-.013.075 0 .05-.006.105-.006.155 0 .037 0 .074.006.111 0 .05.006.1.019.155.006.05.018.1.03.15.02.049.032.098.05.148.013.03.031.062.044.087l-1.426-.552c-.241-.068-.477-.13-.719-.186l-.39-.093c-.372-.074-.75-.13-1.128-.167-.013 0-.019-.006-.031-.006A11.082 11.082 0 0 0 8.9 2.855c-.378.025-.756.074-1.134.136a12.45 12.45 0 0 0-.837.174l-.279.074c-.092.037-.18.08-.266.118l-.205.093c-.012.006-.024.006-.03.012-.063.031-.118.056-.174.087a2.738 2.738 0 0 0-.236.118c-.043.018-.086.043-.124.062a.559.559 0 0 1-.055.03c-.056.032-.112.063-.162.094a1.56 1.56 0 0 0-.148.093c-.044.03-.087.055-.124.086-.006.007-.013.007-.019.013-.037.025-.08.056-.118.087l-.012.012-.093.074c-.012.007-.025.019-.037.025-.031.025-.062.056-.093.08-.006.013-.019.02-.025.025-.037.038-.074.069-.111.106-.007 0-.007.006-.013.012a1.742 1.742 0 0 0-.111.106c-.007.006-.007.012-.013.012a1.454 1.454 0 0 0-.093.1c-.012.012-.03.024-.043.036a1.374 1.374 0 0 1-.106.112c-.006.012-.018.019-.024.03-.05.05-.093.1-.143.15l-.018.018c-.1.106-.205.211-.317.304-.111.1-.229.192-.347.273a3.777 3.777 0 0 1-.762.421c-.13.056-.267.106-.403.149-.26.056-.527.161-.756.18-.05 0-.105.012-.155.018l-.155.037-.149.056c-.05.019-.099.044-.148.068-.044.031-.093.056-.137.087a1.011 1.011 0 0 0-.124.106c-.043.03-.087.074-.124.111-.037.043-.074.08-.105.124-.031.05-.068.093-.093.143a1.092 1.092 0 0 0-.087.142c-.025.056-.05.106-.068.161-.019.05-.037.106-.056.161-.012.05-.025.1-.03.15 0 .005-.007.012-.007.018-.012.056-.012.13-.019.167C.006 7.95 0 7.986 0 8.03a.657.657 0 0 0 .074.31v.006c.019.037.044.075.069.112.024.037.05.074.08.111.031.031.068.069.106.1a.906.906 0 0 0 .117.099c.149.13.186.173.378.272.031.019.062.031.1.05.006 0 .012.006.018.006 0 .013 0 .019.006.031a1.272 1.272 0 0 0 .08.298c.02.037.032.074.05.111.007.013.013.025.02.031.024.05.049.093.073.137l.093.13c.031.037.069.08.106.118.037.037.074.068.118.105 0 0 .006.006.012.006.037.031.074.062.112.087a.986.986 0 0 0 .136.08c.043.025.093.05.142.069a.73.73 0 0 0 .124.043c.007.006.013.006.025.012.025.007.056.013.08.019-.018.335-.024.65.026.762.055.124.328-.254.6-.688-.036.428-.061.93 0 1.079.069.155.44-.329.763-.862 4.395-1.016 8.405 2.02 8.826 6.31-.08-.67-.905-1.041-1.283-.948-.186.458-.502 1.047-1.01 1.413.043-.41.025-.83-.062-1.24a4.009 4.009 0 0 1-.769 1.562c-.588.043-1.177-.242-1.487-.67-.025-.018-.031-.055-.05-.08-.018-.043-.037-.087-.05-.13a.515.515 0 0 1-.037-.13c-.006-.044-.006-.087-.006-.137v-.093a.992.992 0 0 1 .031-.13c.013-.043.025-.086.044-.13.024-.043.043-.087.074-.13.105-.298.105-.54-.087-.682a.706.706 0 0 0-.118-.062c-.024-.006-.055-.018-.08-.025l-.05-.018a.847.847 0 0 0-.13-.031.472.472 0 0 0-.13-.019 1.01 1.01 0 0 0-.136-.012c-.031 0-.062.006-.093.006a.484.484 0 0 0-.137.019c-.043.006-.086.012-.13.024a1.068 1.068 0 0 0-.13.044c-.043.018-.08.037-.124.056-.037.018-.074.043-.118.062-1.444.942-.582 3.148.403 3.787-.372.068-.75.148-.855.229l-.013.012c.267.161.546.298.837.416.397.13.818.247 1.004.297v.006a5.996 5.996 0 0 0 1.562.112c2.746-.192 4.996-2.281 5.405-5.033l.037.161c.019.112.043.23.056.347v.006c.012.056.018.112.025.162v.024c.006.056.012.112.012.162.006.068.012.136.012.204v.1c0 .03.007.067.007.098 0 .038-.007.075-.007.112v.087c0 .043-.006.08-.006.124 0 .025 0 .05-.006.08 0 .044-.006.087-.006.137-.006.018-.006.037-.006.055l-.02.143c0 .019 0 .037-.005.056-.007.062-.019.118-.025.18v.012l-.037.174v.018l-.037.167c0 .007-.007.02-.007.025a1.663 1.663 0 0 1-.043.168v.018c-.019.062-.037.118-.05.174-.006.006-.006.012-.006.012l-.056.186c-.024.062-.043.118-.068.18-.025.062-.043.124-.068.18-.025.062-.05.117-.074.18h-.007c-.024.055-.05.117-.08.173a.302.302 0 0 1-.019.043c-.006.006-.006.013-.012.019a5.867 5.867 0 0 1-1.742 2.082c-.05.031-.099.069-.149.106-.012.012-.03.018-.043.03a2.603 2.603 0 0 1-.136.094l.018.037h.007l.26-.037h.006c.161-.025.322-.056.483-.087.044-.006.093-.019.137-.031l.087-.019c.043-.006.086-.018.13-.024.037-.013.074-.02.111-.031.62-.15 1.221-.354 1.798-.595a9.926 9.926 0 0 1-3.85 3.142c.714-.05 1.426-.167 2.114-.366a9.903 9.903 0 0 0 5.857-4.68 9.893 9.893 0 0 1-1.667 3.986 9.758 9.758 0 0 0 1.655-1.376 9.824 9.824 0 0 0 2.61-5.268c.21.98.272 1.99.18 2.987 4.474-6.241.371-12.712-1.346-14.416-.006-.013-.012-.019-.012-.031-.006.006-.006.006-.006.012 0-.006 0-.006-.007-.012 0 .074-.006.148-.012.223a8.34 8.34 0 0 1-.062.415c-.03.136-.068.273-.105.41-.044.13-.093.266-.15.396a5.322 5.322 0 0 1-.185.378 4.735 4.735 0 0 1-.477.688c-.093.111-.192.21-.292.31a3.994 3.994 0 0 1-.18.155l-.142.124a3.459 3.459 0 0 1-.347.241 4.295 4.295 0 0 1-.366.211c-.13.062-.26.118-.39.174a4.364 4.364 0 0 1-.818.223c-.143.025-.285.037-.422.05a4.914 4.914 0 0 1-.297.012 4.66 4.66 0 0 1-.422-.025 3.137 3.137 0 0 1-.421-.062 3.136 3.136 0 0 1-.415-.105h-.007c.137-.013.273-.025.41-.05a4.493 4.493 0 0 0 .818-.223c.136-.05.266-.112.39-.174.13-.062.248-.13.372-.204.118-.08.235-.161.347-.248.112-.087.217-.18.316-.279.105-.093.198-.198.291-.304.093-.111.18-.223.26-.334.013-.019.026-.044.038-.062.062-.1.124-.199.18-.298a4.272 4.272 0 0 0 .334-.775c.044-.13.075-.266.106-.403.025-.142.05-.278.062-.415.012-.142.025-.285.025-.421 0-.1-.007-.199-.013-.298a6.726 6.726 0 0 0-.05-.415 4.493 4.493 0 0 0-.092-.415c-.044-.13-.087-.267-.137-.397-.05-.13-.111-.26-.173-.384-.069-.124-.137-.248-.211-.366a6.843 6.843 0 0 0-.248-.34c-.093-.106-.186-.212-.285-.317a3.878 3.878 0 0 0-.161-.155c-.28-.217-.57-.421-.862-.607a1.154 1.154 0 0 0-.124-.062 2.415 2.415 0 0 0-.589-.26Z","NestJS"],"postgresql":["#4169E1","M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z","PostgreSQL"],"docker":["#2496ED","M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z","Docker"],"linux":["","M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z","Linux"],"git":["#F05032","M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187","Git"],"cisco":["#1BA0D7","M16.331 18.171V17.06l-.022.01c-.25.121-.522.19-.801.203a1.186 1.186 0 01-.806-.237 1.038 1.038 0 01-.352-.498 1.21 1.21 0 01-.023-.667c.052-.225.178-.426.357-.569.16-.134.355-.218.562-.242a1.85 1.85 0 011.061.198l.024.013v-1.117l-.051-.014a2.862 2.862 0 00-1.011-.132 2.34 2.34 0 00-.903.206c-.287.132-.54.327-.739.571a2.221 2.221 0 00-.04 2.705c.295.378.709.645 1.175.756.491.12 1.006.102 1.487-.052l.082-.023M5.336 18.171V17.06l-.022.01c-.25.121-.522.19-.801.203a1.183 1.183 0 01-.806-.237 1.03 1.03 0 01-.351-.498 1.202 1.202 0 01-.024-.667c.052-.225.177-.426.357-.569.16-.134.355-.218.562-.242a1.85 1.85 0 011.061.198l.024.013v-1.117l-.051-.014a2.862 2.862 0 00-1.011-.132 2.344 2.344 0 00-.903.206 2.08 2.08 0 00-.74.571 2.224 2.224 0 00-.041 2.705 2.11 2.11 0 001.176.756c.491.12 1.005.102 1.487-.052l.083-.023M9.26 17.249l-.004.957.07.012c.22.041.441.069.664.085.195.019.391.022.587.012.187-.014.372-.049.551-.104.21-.06.405-.163.571-.305a1.16 1.16 0 00.333-.478 1.31 1.31 0 00-.007-.96 1.068 1.068 0 00-.298-.414 1.261 1.261 0 00-.438-.255l-.722-.268a.388.388 0 01-.197-.188.245.245 0 01.008-.219.382.382 0 01.154-.142.798.798 0 01.257-.074c.153-.022.308-.021.46.005.18.02.358.051.533.096l.038.008v-.883l-.069-.015a4.749 4.749 0 00-.543-.097 2.844 2.844 0 00-.714-.003c-.3.027-.585.143-.821.33-.16.126-.281.293-.351.484-.104.29-.105.608 0 .899.054.145.14.274.252.381.097.093.207.173.327.236.157.084.324.149.497.195.057.017.114.035.17.054l.085.031.024.01c.084.03.162.078.226.14.045.042.08.094.101.151a.325.325 0 01.001.161.339.339 0 01-.166.198.856.856 0 01-.275.086 2.032 2.032 0 01-.427.021 5.208 5.208 0 01-.557-.074 9.195 9.195 0 01-.287-.067l-.033-.006zm-2.475.995h1.05v-4.167h-1.05v4.167zm12.162-2.936a1.095 1.095 0 011.541.158 1.094 1.094 0 01-.157 1.541l-.017.014a1.096 1.096 0 01-1.367-1.713m-1.525.854a2.193 2.193 0 002.666 2.107 2.139 2.139 0 00.701-3.937 2.207 2.207 0 00-3.367 1.83M22.961 10.728a.52.52 0 001.039 0V9.573a.52.52 0 00-1.039 0v1.155M20.117 10.728a.522.522 0 001.041 0V8.139a.521.521 0 00-1.04 0v2.589M17.231 11.771a.521.521 0 001.039 0V6.17a.52.52 0 00-1.039 0v5.601M14.393 10.728a.521.521 0 001.04 0V8.139a.52.52 0 00-1.039 0v2.589M11.494 10.728a.522.522 0 001.039 0V9.573a.52.52 0 00-1.039 0v1.155M8.624 10.728a.52.52 0 001.039 0V8.139a.52.52 0 00-1.039 0v2.589M5.737 11.771a.52.52 0 001.039 0V6.17a.52.52 0 00-1.039 0v5.601M2.876 10.728a.522.522 0 001.04 0V8.139a.52.52 0 00-1.039 0v2.589M0 10.728a.521.521 0 001.039 0V9.573a.52.52 0 00-1.039 0v1.155","Cisco"]};
+const sk1=[["pytorch"],["tensorflow"],["huggingface"],["@vllm","vLLM"],["nvidia"],["onnx"],["opencv"],["@yolo","YOLO"],["@whisper","Whisper"],["ph-film-strip","TimeSformer"]];
+const sk2=[["python"],["cplusplus"],["typescript"],["react"],["fastapi"],["nestjs"],["postgresql"],["docker"],["linux"],["git"],["@slurm","SLURM"],["cisco"]];
+const logo=(k,size=18)=>{const [c,d,t]=LOGO[k];return `<svg class="lg-svg" viewBox="0 0 24 24" width="${size}" height="${size}" role="img" aria-label="${esc(t)}" style="fill:${c||'var(--ink)'}"><path d="${d}"/></svg>`;};
+const mq=(id,xs)=>{const one=xs.map(([a,b])=>LOGO[a]?`<span>${logo(a)}${esc(LOGO[a][2])}</span>`:a[0]==='@'?`<span><img class="lg-svg" src="logos/${a.slice(1)}.webp" width="18" height="18" alt="">${esc(b)}</span>`:`<span><i class="ph ${a}"></i>${esc(b)}</span>`).join('');document.getElementById(id).innerHTML=one+`<span class="dup" aria-hidden="true" style="display:contents">${one}</span>`;};
+mq('mq1',sk1);mq('mq2',sk2);
+
+
+/* language: English and Thai */
+const TH={
+ "nav.home":"หน้าแรก","nav.projects":"โปรเจกต์","nav.research":"งานวิจัย","nav.talks":"การนำเสนอ","nav.resume":"เรซูเม่",
+ "now":"นักวิจัย AI ที่ JAIST","loc":"กรุงเทพฯ ประเทศไทย",
+ "i1":"สนใจงาน <b>AI ที่นำไปใช้ได้จริง</b> และยัง<b>เรียนรู้</b>อยู่ทั้งฝั่งโมเดลและฝั่งการสร้างระบบ",
+ "i2":"ตอนนี้ทำวิจัยเรื่อง NER ที่ <b>JAIST</b> ก่อนหน้านี้เคยได้ทำงาน AI ด้านการแพทย์ที่ <b>NECTEC</b>",
+ "i3":"ชอบใช้เวลา<b>ทำความเข้าใจปัญหา</b>ให้ชัด และ<b>ตั้งใจ</b>ทำงานที่ได้รับให้ออกมาดี",
+ "open.t":"กำลังมองหางานสำหรับผู้จบใหม่","open.s":"สาย AI Engineer, AI Application และ Research Engineer · เริ่มงานได้ปี 2027","hire":"ติดต่อ","email":"ส่งอีเมล",
+ "h.skills":"ทักษะ","h.work":"ประสบการณ์","h.journey":"เส้นทาง","tap":"แตะที่สถานีเพื่อดูรายละเอียด","h.projects":"โปรเจกต์","more":"ดูโปรเจกต์ทั้งหมด",
+ "connect":"มาคุยกัน","connect.p":"ยินดีพูดคุยกับฝ่ายบุคคล นักวิจัย และนักพัฒนา ทั้งภาษาไทยและภาษาอังกฤษ",
+ "proj.sub":"ผลงานที่เคยทำ สำหรับงานทีมได้ระบุไว้ว่าส่วนใดเป็นงานของตัวเอง","back":"กลับหน้าแรก",
+ "r.sub":"ELFNER: โมเดล NER แบบ discrete flow matching สำหรับบทความวิทยาศาสตร์ JAIST ปี 2026",
+ "r.p":"SciBERT ทำนาย BIO tag ของทุกคำพร้อมกัน แล้วปรับแก้ทั้งหมดซ้ำ K รอบ แทนการติด tag ทีละคำจากซ้ายไปขวา หลังพัฒนาโมเดลเสร็จ จึงศึกษาต่อว่าเหตุใดโมเดลยังหา entity บางส่วนไม่พบ",
+ "f1":"SciREX F1","f2":"mention F1 แบบ IoU","f3":"ของ entity ที่โมเดลหาไม่พบเลย","f4":"การทดลองบน SciREX, SciERC และ SciER",
+ "tk":"จำนวนรอบ K","tm":"ส่วนที่พลาด","tf":"วิธีแก้",
+ "nk":"เมื่อเพิ่มจาก 1 เป็น 60 รอบ false positive ลดลงราว 2,900 รายการ และเกิดใหม่ราว 1,500 รายการ ขณะที่ true positive เพิ่มขึ้นเพียง 175 การปรับแก้ซ้ำจึงช่วยด้าน precision เป็นหลัก และผลคงที่ตั้งแต่ K = 500",
+ "nm":"สัดส่วน entity ที่โมเดลพลาดทั้งที่ K = 1 และ K = 60 ตัดสาเหตุเรื่องความยาว span (2.30 เทียบกับ 2.31 คำ) และขอบ chunk (2.5% ของที่พลาด) ออกไปได้ สิ่งที่เหลือคือคำทั่วไปที่ใช้ในความหมายเฉพาะทาง และตัวย่อที่พบไม่บ่อย",
+ "x1":"<b>Logit bias ตอน decode</b>ทุกค่าที่ลองได้คะแนนต่ำกว่าค่าเริ่มต้น",
+ "x2":"<b>Oversample Material และ Task</b>95% ของ chunk มีสองประเภทนี้อยู่แล้ว จึงเกิด overfit",
+ "x3":"<b>Loss reweighting</b>ไม่เกิด overfit แต่ก็ไม่เห็นผลที่ชัดเจน",
+ "x4":"<b>Gazetteer แบบ binary และ smoothed</b>flag ทำงานอยู่แล้วใน 81–96% ของรายการที่พลาด ปัญหาจึงอยู่ที่บริบทที่กำกวม ไม่ใช่คลังคำศัพท์ไม่ครบ",
+ "nf":"ทดลองซ้ำครบทั้งสาม benchmark และระหว่างนั้นยังพบว่า SciREX ติด label วลีเดียวกันไว้สองแบบในบทความเดียวกัน",
+ "talks.sub":"สไลด์และการนำเสนอ","cv.sub":"ดูเรซูเม่ได้ในหน้านี้ หรือเปิดเป็นไฟล์ PDF","pdf":"เปิด PDF","copyemail":"คัดลอกอีเมล",
+ "quote":"“สร้างให้เสร็จ ทดสอบอย่างตรงไปตรงมา แล้วทำให้ใช้งานได้จริง”","made":"ออกแบบและสร้างที่กรุงเทพฯ",
+ "orgs":"เคยร่วมงานและแข่งขันกับ","set.h":"การตั้งค่า","h.art":"งานอาร์ตและออกแบบ","art.sub":"นอกจากงานวิจัย ยังวาดรูปและออกแบบงานให้ค่ายและแล็บด้วย","set.lang":"ภาษา","set.theme":"ธีม","th.sys":"ตามระบบ","th.light":"สว่าง","th.dark":"มืด","h.gh":"กิจกรรมบน GitHub","less":"น้อย","more2":"มาก","tech":"เทคโนโลยีที่ใช้:","details":"รายละเอียด","slides":"ดูสไลด์","onreq":"ขอสไลด์ได้ทางอีเมล","active":"กำลังทำ","done":"จบแล้ว","here":"ปัจจุบัน","copied":"คัดลอกแล้ว"
+};
+const EN={tech:"Technologies used:",details:"Details",slides:"View slides",onreq:"Slides on request",active:"Active",done:"Done",here:"you are here",copied:"Copied!"};
+document.querySelectorAll('[data-t]').forEach(el=>{if(!(el.dataset.t in EN))EN[el.dataset.t]=el.innerHTML;});
+let lang='en';
+try{lang=localStorage.getItem('lang')==='th'?'th':'en';}catch(e){}
+const L=k=>(lang==='th'?TH:EN)[k]??EN[k]??k;
+const pickL=o=>typeof o==='object'&&o?(o[lang]??o.en):o;
+
+/* work experience accordion */
+const jobs=[
+ {lg:"jaist",t:{en:"AI Researcher",th:"นักวิจัย AI"},o:{en:"Japan Advanced Institute of Science and Technology",th:"Japan Advanced Institute of Science and Technology (JAIST)"},d:{en:"Mar 2026 – Now",th:"มี.ค. 2026 – ปัจจุบัน"},act:true,pts:{en:["Built ELFNER, a discrete flow-matching NER model; SciREX F1 0.6853, IoU-based mention F1 0.8025.","Traced a 22.4% recall floor and tested five fixes in 15 experiments across three benchmarks.","Ran LLM inference experiments with vLLM on NVIDIA RTX PRO 6000 Blackwell GPUs.","Advised by Dr. Natthawut Kertkeidkachorn (JAIST), Dr. Hideaki Takeda (National Institute of Informatics, Japan) and Dr. Rathachai Chawuthai (KMITL)."],th:["พัฒนา ELFNER โมเดล NER แบบ discrete flow matching ได้ SciREX F1 0.6853 และ mention F1 แบบ IoU 0.8025","วิเคราะห์สาเหตุของ recall floor 22.4% และทดสอบวิธีแก้ 5 แบบ รวม 15 การทดลองบน 3 benchmark","รันการทดลอง LLM inference ด้วย vLLM บน GPU NVIDIA RTX PRO 6000 Blackwell","อาจารย์ที่ปรึกษา: Dr. Natthawut Kertkeidkachorn (JAIST), Dr. Hideaki Takeda (National Institute of Informatics, Japan) และ Dr. Rathachai Chawuthai (สจล.)"]}},
+ {lg:"nectec",t:{en:"AI Research Assistant",th:"ผู้ช่วยนักวิจัย AI"},o:{en:"NECTEC, Thailand",th:"NECTEC (เนคเทค)"},d:{en:"Jul 2025 – Nov 2025",th:"ก.ค. – พ.ย. 2025"},pts:{en:["Tested AI radiology report validation (CheXagent, MedLLaMA, GPT-4o) against checklists defined with radiologists.","Ran experiments on the LANTA national HPC cluster."],th:["ทดสอบระบบตรวจรายงานรังสีวิทยาด้วย AI (CheXagent, MedLLaMA, GPT-4o) เทียบกับ checklist ที่กำหนดร่วมกับรังสีแพทย์","รันการทดลองบนซูเปอร์คอมพิวเตอร์ LANTA"]}},
+ {lg:"superai",t:{en:"Super AI Engineer, Levels 1–2",th:"Super AI Engineer ระดับ 1–2"},o:{en:"National AI program",th:"โครงการพัฒนาบุคลากร AI ระดับประเทศ"},d:{en:"Jan 2025 – Jul 2025",th:"ม.ค. – ก.ค. 2025"},pts:{en:["1st place team: Financial Analysis Agent (Kaggle) and Audio Understanding (SCBX).","Winning team: Cognitive Profiling (ImageMatter). Liver fibrosis model: normalized WMAE 2.44."],th:["ทีมอันดับ 1: Financial Analysis Agent (Kaggle) และ Audio Understanding (SCBX)","ทีมที่ชนะ: Cognitive Profiling (ImageMatter) และพัฒนาโมเดลทำนายพังผืดในตับ ได้ normalized WMAE 2.44"]}},
+ {lg:"kmitl",t:{en:"Teaching Assistant & AI Staff",th:"ผู้ช่วยสอนและทีมงาน AI"},o:{en:"NextGen AI Camp #1, #2 · KMITL",th:"NextGen AI Camp #1, #2 · สจล."},d:{en:"Sep 2024 · Jul 2025",th:"ก.ย. 2024 · ก.ค. 2025"},pts:{en:["Mentored 30+ participants in deep learning and computer vision; prepared annotated datasets."],th:["ดูแลผู้เข้าร่วมกว่า 30 คนในหัวข้อ deep learning และ computer vision พร้อมเตรียม dataset ที่ติด label แล้ว"]}}
+];
+const orgs=[["jaist","JAIST"],["nectec","NECTEC"],["kmitl","KMITL"],["superai","Super AI Engineer"],["scbx","SCBX"],["ima","Image Matters Asia",1]];
+document.getElementById('orgs').innerHTML=orgs.map(([k,n,f])=>`<div class="org${f?' fill':''}" title="${esc(n)}"><img src="logos/${k}.webp" alt="${esc(n)}" loading="lazy"></div>`).join('');
+const renderJobs=()=>{
+ const open=[...document.querySelectorAll('details.job')].map(d=>d.open);
+ document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<details class="job${j.act?' act':''}"${(open.length?open[i]:i===0)?' open':''}><summary><span class="lg"><img src="logos/${j.lg}.webp" alt="" loading="lazy"></span><span><span class="jt">${esc(pickL(j.o))} <span class="badge${j.act?' a':''}">${L(j.act?'active':'done')}</span></span><span class="jr">${esc(pickL(j.t))}</span></span><span class="jd">${esc(pickL(j.d))} <span class="ph ph-caret-down"></span></span></summary><ul>${pickL(j.pts).map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>`).join('');
+};
+/* project previews, drawn per project */
+const P={
+ ner:()=>{const w=[["We","o"],["train","o"],["a","o"],["GAN","m"],["autoencoder","m"],["on","o"],["CIFAR-10","d"],["for","o"],["image","t"],["generation","t"]];let x=24,y=62,s='';w.forEach(([t,k])=>{const wd=t.length*11+16;if(x+wd>384){x=24;y+=64;}const f=k==='o'?'transparent':k==='m'?'var(--soft)':k==='d'?'color-mix(in srgb,var(--brand) 22%,transparent)':'color-mix(in srgb,var(--accent) 25%,transparent)';s+=`<rect class="${k==='o'?'':'hl'}" style="--d:${x/40+y/30}" x="${x-6}" y="${y-25}" width="${wd}" height="34" rx="6" fill="${f}"/><text x="${x}" y="${y}" font-size="19" fill="var(--ink)">${t}</text>`;if(k!=='o')s+=`<text x="${x}" y="${y+24}" font-size="12" font-weight="700" fill="var(--muted)">${k==='m'?'METHOD':k==='d'?'DATASET':'TASK'}</text>`;x+=wd+8;});return s;},
+ metro:()=>`<path d="M30 160 C 120 160, 140 60, 230 60 S 330 120, 380 70" fill="none" stroke="var(--brand)" stroke-width="10" stroke-linecap="round"/><circle class="train" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="3" opacity="0"><animateMotion dur="2.6s" begin="indefinite" fill="freeze" path="M30 160 C 120 160, 140 60, 230 60 S 330 120, 380 70"/></circle><path d="M60 40 L 200 200" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"/><path d="M250 200 L 330 30" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>${[[30,160],[110,150],[230,60],[380,70],[60,40],[150,143],[200,200],[296,101],[330,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="4"/>`).join('')}`,
+ dmp:()=>`<rect x="40" y="22" width="190" height="180" rx="10" fill="var(--paper)" stroke="var(--line)"/>${[50,80,110,140,170].map((y,i)=>`<rect x="58" y="${y}" width="${[120,150,90,140,100][i]}" height="12" rx="4" fill="${i===2?'var(--soft)':'var(--line)'}"/>`).join('')}<rect x="250" y="40" width="130" height="58" rx="10" fill="var(--brand)"/><text x="264" y="66" font-size="14" fill="var(--on-brand)" font-weight="700">AI suggestion</text><text x="264" y="86" font-size="12" fill="var(--on-brand)">Accept · Reject</text><rect x="250" y="112" width="130" height="16" rx="5" fill="var(--soft)"/><rect x="250" y="136" width="100" height="16" rx="5" fill="var(--soft)"/><path d="M232 115 L 248 70" stroke="var(--accent)" stroke-width="3" stroke-dasharray="4 5"/>`,
+ wave:()=>{let s='';for(let i=0;i<34;i++){const h=12+Math.abs(Math.sin(i*.7)*Math.cos(i*.31))*90;s+=`<rect class="bar" style="--d:${i}" x="${24+i*6}" y="${112-h/2}" width="3.5" height="${h}" rx="2" fill="var(--brand)"/>`;}return s+`<path d="M236 112 h 30" stroke="var(--accent)" stroke-width="4"/><path d="M258 102 l 12 10 -12 10" fill="none" stroke="var(--accent)" stroke-width="4"/><text x="286" y="100" font-size="22" font-weight="700" fill="var(--ink)">สวัสดี</text><text x="286" y="130" font-size="14" fill="var(--muted)">~200 ms</text>`;},
+ cam:()=>{let s='';for(let r=0;r<6;r++)for(let c=0;c<10;c++){const d=Math.hypot(c-6,r-2.5),a=Math.max(.08,1-d/5);s+=`<rect class="cell" style="--d:${(d*1.5).toFixed(1)};--o:${a.toFixed(2)}" x="${26+c*36}" y="${14+r*33}" width="32" height="29" rx="4" fill="var(--accent)" opacity="${a.toFixed(2)}"/>`;}return s;},
+ api:()=>`<rect x="30" y="26" width="340" height="34" rx="8" fill="var(--paper)" stroke="var(--line)"/><text x="46" y="48" font-size="14" fill="var(--muted)">GET /universities?country=Thailand&amp;page=2</text>${[0,1,2,3].map(i=>`<g class="rowi" style="--d:${i}"><rect x="30" y="${76+i*32}" width="340" height="26" rx="6" fill="${i%2?'var(--paper)':'var(--soft)'}"/><rect x="44" y="${85+i*32}" width="${[150,120,170,100][i]}" height="8" rx="4" fill="var(--ink)" opacity=".55"/><rect x="300" y="${85+i*32}" width="50" height="8" rx="4" fill="var(--brand)"/></g>`).join('')}`,
+ net:()=>{const n=[[200,40],[110,110],[290,110],[60,190],[160,190],[240,190],[340,190]];const e=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[1,2]];return e.map(([a,b])=>`<line x1="${n[a][0]}" y1="${n[a][1]}" x2="${n[b][0]}" y2="${n[b][1]}" stroke="${a===1&&b===2?'var(--accent)':'var(--brand)'}" stroke-width="4" ${a===1&&b===2?'stroke-dasharray="6 6" class="flow"':'stroke-dasharray="4 8" class="flow"'}/>`).join('')+n.map(([x,y],i)=>i<3?`<rect x="${x-22}" y="${y-14}" width="44" height="28" rx="6" fill="var(--ink)"/>`:`<rect x="${x-16}" y="${y-11}" width="32" height="22" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>`).join('');}
+};
+const projects=[
+ {k:"ner",cat:"ai research",t:"ELFNER",star:true,stat:"SciREX F1 0.6853",role:{en:"JAIST research · 2026",th:"งานวิจัยที่ JAIST · 2026"},d:{en:"Discrete flow-matching NER for scientific papers. Predicts all BIO tags at once and refines them over K steps, evaluated on SciREX, SciERC and SciER.",th:"NER แบบ discrete flow matching สำหรับบทความวิทยาศาสตร์ ทำนาย BIO tag ทั้งหมดพร้อมกันแล้วปรับแก้ซ้ำ K รอบ ทดสอบบน SciREX, SciERC และ SciER"},tech:["PyTorch","SciBERT","Flow matching","SLURM"],more:"#research"},
+ {k:"metro",cat:"software",t:"Bangkok Metro Route Planner",stat:{en:"Up to 302 stations",th:"สูงสุด 302 สถานี"},role:{en:"Team of 4 · I built the routing engine · 2026",th:"งานทีม 4 คน · รับผิดชอบส่วน routing engine · 2026"},d:{en:"Models the network as (station, line) nodes so each transfer has its own cost, weighted by time, fare and number of transfers. Blind and heuristic searches are benchmarked against Dijkstra and replayed step by step.",th:"ออกแบบกราฟให้แต่ละโหนดเป็น (สถานี, สาย) การเปลี่ยนสายจึงมีต้นทุนของตัวเอง ถ่วงน้ำหนักด้วยเวลา ค่าโดยสาร และจำนวนครั้งที่เปลี่ยนสาย เปรียบเทียบอัลกอริทึมค้นหาแบบ blind และ heuristic กับ Dijkstra และแสดงการค้นหาทีละขั้นได้"},tech:["Python","A*","Graph search","React","TypeScript"],gh:"https://github.com/CEaussadawut/Trains"},
+ {k:"dmp",cat:"ai software",t:"DMP for Thai Researchers",stat:{en:"Team project",th:"งานทีม"},role:{en:"Team project · advisor Dr. Rathachai Chawuthai (KMITL) · 2026 – now",th:"งานทีม · อาจารย์ที่ปรึกษา Dr. Rathachai Chawuthai (สจล.) · 2026 – ปัจจุบัน"},d:{en:"Drafts a standards-compliant Data Management Plan from an uploaded proposal, streams AI suggestions field by field, and tracks it through committee approval.",th:"ร่างแผนการจัดการข้อมูลวิจัย (Data Management Plan) ตามมาตรฐานจากข้อเสนอโครงการที่อัปโหลด แสดงคำแนะนำจาก AI ทีละช่องแบบ streaming และติดตามสถานะจนผ่านการอนุมัติของคณะกรรมการ"},tech:["React","NestJS","PostgreSQL","RAG","LLM streaming"]},
+ {k:"wave",cat:"ai",t:"Pali–Thai Speech Translator",stat:{en:"~200 ms end to end",th:"~200 ms ตั้งแต่ต้นจนจบ"},role:{en:"2025",th:"2025"},d:{en:"Real-time pipeline: Faster-Whisper exported to ONNX for speech-to-text, feeding an LLM translator.",th:"ระบบแปลแบบ real-time: ใช้ Faster-Whisper ที่แปลงเป็น ONNX ถอดเสียงเป็นข้อความ แล้วส่งต่อให้ LLM แปลภาษา"},tech:["Whisper","ONNX","LLM"]},
+ {k:"cam",cat:"ai software",t:"CNN Feature Visualization",stat:"Grad-CAM explorer",role:{en:"2024 – 2025",th:"2024 – 2025"},d:{en:"Upload an image and watch Grad-CAM and feature maps layer by layer, with live augmentation to see what shifts the model’s attention.",th:"อัปโหลดรูปเพื่อดู Grad-CAM และ feature map ทีละ layer พร้อมปรับ augmentation แบบทันที เพื่อดูว่าอะไรทำให้โมเดลเปลี่ยนจุดที่ให้ความสนใจ"},tech:["React","FastAPI","PyTorch","Grad-CAM"]},
+ {k:"api",cat:"software",t:"Asian University Search API",stat:{en:"Team of 3",th:"งานทีม 3 คน"},role:{en:"Team of 3 · I set up the backend and crawler · 2025",th:"งานทีม 3 คน · รับผิดชอบส่วน backend และ crawler · 2025"},d:{en:"Regex-based crawler that extracts and deduplicates universities from Wikipedia, behind a FastAPI service with paginated search and CSV export.",th:"crawler ที่ใช้ regex ดึงข้อมูลมหาวิทยาลัยจาก Wikipedia และกำจัดข้อมูลซ้ำ ให้บริการผ่าน FastAPI ที่ค้นหาแบบแบ่งหน้าและส่งออกเป็น CSV ได้"},tech:["FastAPI","Regex","Docker"],gh:"https://github.com/TOC-university/TOC_Asian_country_regex"},
+ {k:"net",cat:"infra",t:"Two-Campus Enterprise Network",stat:{en:"Team of 7",th:"งานทีม 7 คน"},role:{en:"Team of 7 · 2024",th:"งานทีม 7 คน · 2024"},d:{en:"Two campuses over a serial WAN: per-building VLANs, VTP, EtherChannel, inter-VLAN routing, DHCP relay and NAT, with EIGRP and OSPF.",th:"เครือข่ายสองวิทยาเขตที่เชื่อมกันผ่าน serial WAN แบ่ง VLAN ตามอาคาร พร้อม VTP, EtherChannel, inter-VLAN routing, DHCP relay และ NAT โดยใช้ EIGRP และ OSPF"},tech:["Cisco IOS","VLAN","EIGRP","OSPF"]}
+];
+const card=p=>`<article class="proj" data-cat="${esc(p.cat)}"><div class="shot"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${P[p.k]()}</svg><span class="stat">${esc(pickL(p.stat))}</span></div><h3>${esc(p.t)}${p.star?' <span class="ph-fill ph-star"></span>':''}</h3><p class="role">${esc(pickL(p.role))}</p><div class="row">${p.more?`<a class="btn mini" href="${p.more}"><span class="ph ph-arrow-square-out"></span>${L('details')}</a>`:''}${p.gh?`<a class="btn mini" href="${esc(p.gh)}"><span class="ph ph-github-logo"></span>GitHub</a>`:''}</div><p class="d">${esc(pickL(p.d))}</p><p class="tech">${L('tech')}</p><div class="chips">${p.tech.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></article>`;
+const cats=[["all",{en:"All",th:"ทั้งหมด"}],["ai",{en:"AI",th:"AI"}],["research",{en:"Research",th:"วิจัย"}],["software",{en:"Software",th:"ซอฟต์แวร์"}],["infra",{en:"Infrastructure",th:"โครงสร้างพื้นฐาน"}]];
+const fbox=document.getElementById('filters');
+let curF='all';
+const setFilter=f=>{curF=f;fbox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));document.querySelectorAll('#all .proj').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.cat.split(' ').includes(f)));};
+const renderProjects=()=>{
+ document.getElementById('feat').innerHTML=projects.slice(0,3).map(card).join('');
+ document.getElementById('all').innerHTML=projects.map(card).join('');
+ fbox.innerHTML=cats.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="false">${esc(pickL(l))}</button>`).join('');
+ setFilter(curF);
+};
+fbox.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFilter(b.dataset.f);});
+
+/* talks */
+const deckArt=`<rect width="400" height="225" fill="var(--paper)"/><rect x="0" y="0" width="150" height="225" fill="var(--brand)"/><text x="22" y="120" font-size="64" font-weight="700" fill="var(--on-brand)">01</text><rect x="180" y="50" width="180" height="16" rx="5" fill="var(--ink)"/><rect x="180" y="80" width="140" height="10" rx="4" fill="var(--line)"/><rect x="180" y="100" width="160" height="10" rx="4" fill="var(--line)"/><rect x="180" y="140" width="80" height="44" rx="8" fill="var(--accent)"/><rect x="270" y="140" width="80" height="44" rx="8" fill="var(--soft)"/>`;
+const labArt=()=>{let s=`<rect width="400" height="225" fill="var(--surface)"/>`;[[60,80],[90,74],[120,70]].forEach(([x,h],i)=>{s+=`<rect x="${70+i*70}" y="${190-h*1.6}" width="46" height="${h*1.6}" rx="6" fill="${i===0?'var(--accent)':'var(--soft)'}"/>`;});return s+`<line x1="50" y1="190" x2="350" y2="190" stroke="var(--line)" stroke-width="3"/><text x="300" y="70" font-size="34" font-weight="700" fill="var(--ink)">22.4%</text>`;};
+const talks=[
+ {art:deckArt,t:{en:"Project Walkthrough",th:"Project Walkthrough"},w:{en:"Interview deck · 2026 · 15 slides",th:"สไลด์สำหรับสัมภาษณ์งาน · 2026 · 15 หน้า"},d:{en:"How ELFNER was built and debugged, then the graph model and search benchmark behind the Bangkok Metro Route Planner.",th:"การพัฒนาและแก้ปัญหา ELFNER ต่อด้วยการออกแบบกราฟและผลเปรียบเทียบอัลกอริทึมค้นหาของ Bangkok Metro Route Planner"},href:"https://claude.ai/artifact/FHroExZX4Z3WkTQrDhkPVN"},
+ {art:labArt(),t:{en:"ELFNER Recall Investigation",th:"ELFNER Recall Investigation"},w:{en:"Lab presentation · JAIST · 2026",th:"นำเสนอในแล็บ · JAIST · 2026"},d:{en:"What K-step refinement actually buys, where the 22.4% recall floor comes from, five fixes that didn’t work across three benchmarks, and label noise found in SciREX.",th:"การปรับแก้ K รอบช่วยอะไรได้จริง recall floor 22.4% มาจากไหน วิธีแก้ 5 แบบที่ไม่ได้ผลบนสาม benchmark และ label ที่ไม่สม่ำเสมอใน SciREX"},more:"#research"}
+];
+const renderTalks=()=>{document.getElementById('talklist').innerHTML=talks.map(k=>`<article class="talk"><div class="thumb"><svg viewBox="0 0 400 225" aria-hidden="true">${k.art}</svg></div><div><h3>${esc(pickL(k.t))}</h3><p class="w">${esc(pickL(k.w))}</p><p class="d">${esc(pickL(k.d))}</p><div class="row">${k.href?`<a class="btn mini" href="${esc(k.href)}"><span class="ph ph-presentation-chart"></span>${L('slides')}</a>`:''}${k.more?`<a class="btn mini" href="${k.more}"><span class="ph ph-arrow-square-out"></span>${L('details')}</a><span class="chip">${L('onreq')}</span>`:''}</div></div></article>`).join('');};
+
+/* journey rail */
+const stops=[
+ {y:"2023",t:{en:"KMITL",th:"สจล."},d:{en:"Started Computer Engineering on a full tuition scholarship.",th:"เริ่มเรียนวิศวกรรมคอมพิวเตอร์ด้วยทุนเต็มจำนวน"}},
+ {y:"2024",t:{en:"Networks & teaching",th:"เครือข่ายและการสอน"},d:{en:"Two-campus Cisco network; TA at NextGen AI Camp.",th:"ออกแบบเครือข่าย Cisco สองวิทยาเขต และเป็นผู้ช่วยสอนที่ NextGen AI Camp"},go:"projects",f:"infra"},
+ {y:"2025",t:{en:"Super AI",th:"Super AI"},d:{en:"Two 1st-place team wins in Season 5.",th:"ทีมอันดับ 1 สองรายการใน Season 5"}},
+ {y:"2025",t:{en:"NECTEC",th:"NECTEC"},d:{en:"Medical AI: radiology report validation.",th:"AI การแพทย์: ตรวจรายงานรังสีวิทยา"}},
+ {y:"2026",t:{en:"JAIST",th:"JAIST"},d:{en:"Building ELFNER. Tap for the findings.",th:"กำลังพัฒนา ELFNER แตะเพื่อดูผลการวิจัย"},go:"research",now:true},
+ {y:"2027",t:{en:"Graduation",th:"เรียนจบ"},d:{en:"Next stop: my first full-time team.",th:"สถานีต่อไป: งานประจำที่แรก"},next:true}
+];
+const rail=document.getElementById('rail');
+const tip=document.createElement('div');tip.className='tip';tip.setAttribute('aria-hidden','true');
+let railDrawn=false,railPos=null,railVert=false;
+function drawRail(){
+ const W=rail.clientWidth,H=rail.clientHeight;if(!W)return;
+ const vert=W<620,n=stops.length,m=vert?36:40;
+ const pos=i=>vert?{x:28,y:m+i*(H-2*m)/(n-1)}:{x:m+i*(W-2*m)/(n-1),y:H*.48};
+ const a=pos(0),b=pos(n-2),c=pos(n-1),len=Math.hypot(b.x-a.x,b.y-a.y),anim=!railDrawn&&!calm;
+ let s=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="var(--line)" stroke-width="9" stroke-linecap="round"/><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="var(--brand)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${len}" stroke-dashoffset="${anim?len:0}">${anim?`<animate attributeName="stroke-dashoffset" from="${len}" to="0" dur="1.3s" fill="freeze"/>`:''}</line><line x1="${b.x}" y1="${b.y}" x2="${c.x}" y2="${c.y}" stroke="var(--brand)" stroke-width="9" stroke-dasharray="2 14" stroke-linecap="round"/>`;
+ stops.forEach((p,i)=>{
+  const {x,y}=pos(i),col=p.now?'var(--accent)':'var(--muted)',t=pickL(p.t),here=p.now?' · '+L('here'):'';
+  let g=`<g class="stn" tabindex="0" role="button" data-i="${i}" aria-label="${esc(p.y+' '+t+'. '+pickL(p.d))}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/>`;
+  g+=p.now?`<circle cx="${x}" cy="${y}" r="20" fill="var(--accent)" opacity=".22">${calm?'':'<animate attributeName="r" values="14;24;14" dur="2.4s" repeatCount="indefinite"/>'}</circle><circle cx="${x}" cy="${y}" r="12" fill="var(--accent)"/><circle cx="${x}" cy="${y}" r="4.5" fill="var(--paper)"/>`:`<circle cx="${x}" cy="${y}" r="10" fill="${p.next?'var(--paper)':'var(--surface)'}" stroke="${p.next?'var(--muted)':'var(--brand)'}" stroke-width="4.5"/>`;
+  if(vert)g+=`<text x="${x+28}" y="${y-4}" font-size="13" font-weight="700" fill="${col}">${esc(p.y+here)}</text><text x="${x+28}" y="${y+16}" font-size="17" font-weight="700" fill="var(--ink)">${esc(t)}</text>`;
+  else{const up=i%2===0,an=i===0?'start':i===n-1?'end':'middle',tx=i===0?x-10:i===n-1?x+10:x;g+=`<text x="${tx}" y="${up?y-44:y+40}" text-anchor="${an}" font-size="13" font-weight="700" fill="${col}">${esc(p.y+(p.now?' · '+(lang==='th'?L('here'):'here'):''))}</text><text x="${tx}" y="${up?y-24:y+60}" text-anchor="${an}" font-size="16" font-weight="700" fill="var(--ink)">${esc(t)}</text>`;}
+  s+=g+'</g>';
+ });
+ rail.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;rail.appendChild(tip);
+ railPos=pos;railVert=vert;railDrawn=true;
+}
+const railObs=new ResizeObserver(drawRail);railObs.observe(rail);
+const showTip=i=>{const p=stops[i],{x,y}=railPos(i),W=rail.clientWidth;tip.innerHTML=`<b>${esc(p.y)} · ${esc(pickL(p.t))}</b>${esc(pickL(p.d))}`;tip.classList.add('on');if(railVert){tip.style.left='64px';tip.style.top=(y+24)+'px';}else{const tw=Math.min(250,W*.8);tip.style.left=Math.min(Math.max(0,x-tw/2),W-tw)+'px';tip.style.top=(i%2===0?y+26:y-120)+'px';}};
+const hideTip=()=>tip.classList.remove('on');
+const goStop=i=>{const p=stops[i];showTip(i);if(p.go){if(p.f)setFilter(p.f);location.hash=p.go;}};
+rail.addEventListener('pointerover',e=>{const g=e.target.closest('.stn');if(g)showTip(+g.dataset.i);});
+rail.addEventListener('pointerleave',hideTip);
+rail.addEventListener('focusin',e=>{const g=e.target.closest('.stn');if(g)showTip(+g.dataset.i);});
+rail.addEventListener('focusout',hideTip);
+rail.addEventListener('click',e=>{const g=e.target.closest('.stn');if(g)goStop(+g.dataset.i);});
+rail.addEventListener('keydown',e=>{const g=e.target.closest('.stn');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goStop(+g.dataset.i);}});
+
+/* research tabs, bars and count-up */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const fillBars=pane=>pane.querySelectorAll('.fl').forEach(f=>{f.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>f.style.width=f.dataset.w+'%'));});
+const pick=t=>{tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});fillBars(document.getElementById(t.getAttribute('aria-controls')));};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();pick(n);}});});
+const countUp=()=>document.querySelectorAll('#figs b').forEach(el=>{const num=+el.dataset.n,suf=el.dataset.s||'',dec=(el.dataset.n.split('.')[1]||'').length;if(calm){el.textContent=el.dataset.n+suf;return;}const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/1000),e=1-(1-k)**3;el.textContent=(num*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(st);};requestAnimationFrame(st);});
+
+/* copy email */
+const copy=async label=>{const old=label.textContent;try{await navigator.clipboard.writeText('tomoriyaa@gmail.com');label.textContent=L('copied');}catch(e){label.textContent='tomoriyaa@gmail.com';}setTimeout(()=>label.textContent=old,1800);};
+document.getElementById('copy').addEventListener('click',()=>copy(document.getElementById('copytx')));
+document.getElementById('copy2').addEventListener('click',e=>copy(e.currentTarget.querySelector('[data-t]')));
+
+/* keycap brand icons */
+const GH='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12';
+const LI='M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z';
+document.getElementById('k-gh').innerHTML=`<svg class="lg-svg" viewBox="0 0 24 24" aria-hidden="true" style="fill:var(--ink)"><path d="${GH}"/></svg>`;
+document.getElementById('k-li').innerHTML=`<svg class="lg-svg" viewBox="0 0 24 24" aria-hidden="true" style="fill:#0A66C2"><path d="${LI}"/></svg>`;
+
+/* GitHub contribution heatmap: live on GitHub Pages, snapshot otherwise */
+const GH_SNAP={asOf:'2026-12-05',total:56,days:{"2026-07-24":6,"2026-07-25":3,"2026-08-17":2,"2026-08-23":2,"2026-09-12":2,"2026-09-13":1,"2026-09-27":2,"2026-09-28":4,"2026-09-29":1,"2026-09-30":4,"2026-10-01":1,"2026-10-03":1,"2026-10-04":3,"2026-10-05":3,"2026-10-07":1,"2026-10-12":3,"2026-10-21":2,"2026-10-23":2,"2026-11-11":1,"2026-11-25":2,"2026-11-26":5,"2026-11-27":5}};
+let ghData=GH_SNAP;
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const renderGH=()=>{
+ const g=document.getElementById('ghg'),m=document.getElementById('ghm'),W=g.clientWidth||600;
+ const weeks=W<420?17:W<620?20:24;
+ const end=new Date();end.setHours(12,0,0,0);
+ const start=new Date(end);start.setDate(end.getDate()-end.getDay()-(weeks-1)*7);
+ const lv=c=>c<=0?0:c<=1?1:c<=2?2:c<=4?3:4;
+ let cells='',heads=[],last=-1,sum=0;
+ for(let w=0;w<weeks;w++)for(let d=0;d<7;d++){
+  const dt=new Date(start);dt.setDate(start.getDate()+w*7+d);
+  if(d===0&&dt.getMonth()!==last){heads.push([w,dt]);last=dt.getMonth();}
+  if(dt>end){cells+='<i class="pad"></i>';continue;}
+  const c=ghData.days[ymd(dt)]||0;sum+=c;
+  cells+=`<i class="c${lv(c)}" style="--d:${w+d*.4}" title="${c} · ${ymd(dt)}"></i>`;
+ }
+ g.style.gridTemplateColumns=`repeat(${weeks},minmax(0,1fr))`;g.innerHTML=cells;
+ m.style.gridTemplateColumns=`repeat(${weeks},minmax(0,1fr))`;
+ const mf=new Intl.DateTimeFormat(lang==='th'?'th-TH':'en-GB',{month:'short'});
+ m.innerHTML=heads.filter((h,i)=>i===0?!(heads[1]&&heads[1][0]-h[0]<3):true).map(([w,dt])=>`<span style="grid-row:1;grid-column:${w+1}/span 3;white-space:nowrap">${esc(mf.format(dt))}</span>`).join('');
+ const t=ghData.total;
+ document.getElementById('ght').textContent=lang==='th'?`ปีที่ผ่านมามี ${t} contributions บน GitHub`:`In the last year, I made ${t} contributions on GitHub`;
+ g.setAttribute('aria-label',lang==='th'?`ปฏิทิน contributions บน GitHub ${weeks} สัปดาห์ล่าสุด`:`GitHub contribution calendar for the last ${weeks} weeks`);
+};
+const ghObs=new ResizeObserver(()=>renderGH());ghObs.observe(document.getElementById('gh'));
+fetch('https://github-contributions-api.jogruber.de/v4/parukoko?y=last').then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.contributions)return;const days={};j.contributions.forEach(x=>{if(x.count>0)days[x.date]=x.count;});ghData={total:j.total?.lastYear??GH_SNAP.total,days};renderGH();}).catch(()=>{});
+
+
+/* art & design */
+const roles=[
+ {ic:"ph-paint-brush",t:{en:"Head of Art, CE NextGen camp",th:"หัวหน้าฝ่ายอาร์ต ค่าย CE NextGen"},d:{en:"On the art team every year from first to fourth year; led a team of 8 in fourth year.",th:"อยู่ฝ่ายอาร์ตทุกปีตั้งแต่ปี 1 ถึงปี 4 และเป็นหัวหน้าฝ่ายในปี 4 ดูแลทีม 8 คน"},href:"https://nextgen.cesmartcamp.com",lk:"nextgen.cesmartcamp.com"},
+ {ic:"ph-palette",t:{en:"Art & UX/UI, CE BoostUp camp",th:"ฝ่ายอาร์ตและ UX/UI ค่าย CE BoostUp"},d:{en:"Art, graphic design and the camp website's UX/UI. The site is no longer online.",th:"ทำงานอาร์ต กราฟิกดีไซน์ และ UX/UI ของเว็บค่าย ตอนนี้เว็บปิดไปแล้ว"}},
+ {ic:"ph-flask",t:{en:"Head of Deep Innovation Processing Lab (year 3)",th:"หัวหน้า Deep Innovation Processing Lab (ปี 3)"},d:{en:"A 13-member KMITL CE lab for computer vision, language and speech research. Also designed the lab's logo.",th:"แล็บวิจัยด้าน computer vision ภาษา และเสียง ของภาควิชาวิศวกรรมคอมพิวเตอร์ สจล. มีสมาชิก 13 คน และเป็นคนออกแบบโลโก้แล็บ"},href:"https://ce-diplab.com",lk:"ce-diplab.com"}
+];
+const art=[
+ {f:"diplab",c:{en:"DIP Lab logo, designed by me",th:"โลโก้ DIP Lab ออกแบบเอง"}},
+ {f:"chibi",c:{en:"Character illustration, drawn by me",th:"ภาพวาดตัวละคร วาดเอง"}},
+ {f:"nextgen-web",c:{en:"CE NextGen track card: Web, illustrated by me",th:"การ์ดสายเรียน Web ค่าย CE NextGen วาดเอง"},fill:1},
+ {f:"nextgen-mci",c:{en:"CE NextGen track card: MCI, illustrated by me",th:"การ์ดสายเรียน MCI ค่าย CE NextGen วาดเอง"},fill:1}
+];
+const renderArt=()=>{
+ document.getElementById('artroles').innerHTML=roles.map(r=>`<div class="ar"><span class="ic"><span class="ph ${r.ic}"></span></span><div><b>${esc(pickL(r.t))}</b><p>${esc(pickL(r.d))}</p>${r.href?`<a href="${esc(r.href)}">${esc(r.lk)} ↗</a>`:''}</div></div>`).join('');
+ document.getElementById('gal').innerHTML=art.map((a,i)=>`<button type="button" class="gi${a.fill?' fill':''}" data-i="${i}"><img src="art/${a.f}.webp" alt="${esc(pickL(a.c))}" loading="lazy"><span>${esc(pickL(a.c))}</span></button>`).join('');
+};
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbcap=document.getElementById('lbcap');let li=0,lbFrom=null;
+const showArt=i=>{li=(i+art.length)%art.length;const a=art[li];lbimg.src=`art/${a.f}.webp`;lbimg.alt=pickL(a.c);lbcap.textContent=pickL(a.c);lbimg.style.animation='none';void lbimg.offsetWidth;lbimg.style.animation='';};
+const openLb=i=>{lbFrom=document.activeElement;showArt(i);lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('lbx').focus();};
+const closeLb=()=>{lb.hidden=true;document.body.style.overflow='';lbFrom?.focus();};
+document.getElementById('gal').addEventListener('click',e=>{const b=e.target.closest('.gi');if(b)openLb(+b.dataset.i);});
+document.getElementById('lbx').addEventListener('click',closeLb);
+document.getElementById('lbp').addEventListener('click',()=>showArt(li-1));
+document.getElementById('lbn').addEventListener('click',()=>showArt(li+1));
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')showArt(li+1);if(e.key==='ArrowLeft')showArt(li-1);if(e.key==='Tab'){const f=[...lb.querySelectorAll('button')];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?f.length-1:1))%f.length].focus();}});
+
+/* apply language everywhere */
+const setbtn=document.getElementById('setbtn'),pop=document.getElementById('setpop');
+const syncSeg=()=>{pop.querySelectorAll('.seg').forEach(g=>{const cur=g.dataset.k==='lang'?lang:theme;g.querySelectorAll('button').forEach(b=>{const on=b.dataset.v===cur;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;});});};
+const applyLang=()=>{
+ root.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=L(el.dataset.t);});
+ setbtn.setAttribute('aria-label',L('set.h'));
+ renderJobs();renderProjects();renderTalks();renderArt();drawRail();renderGH();syncSeg();if(typeof setRole==='function'){setRole();wireShots();markReveal();}
+};
+const openPop=o=>{pop.hidden=!o;setbtn.setAttribute('aria-expanded',o);if(o)pop.querySelector('[aria-checked=true]')?.focus();};
+setbtn.addEventListener('click',e=>{e.stopPropagation();openPop(pop.hidden);});
+document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target))openPop(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){openPop(false);setbtn.focus();}});
+pop.addEventListener('click',e=>{
+ const b=e.target.closest('.seg button');if(!b)return;
+ const k=b.parentElement.dataset.k,v=b.dataset.v;
+ if(k==='lang'){if(v!==lang){lang=v;try{localStorage.setItem('lang',lang);}catch(err){}applyLang();}}
+ else{theme=v;try{if(v==='system')localStorage.removeItem('theme');else localStorage.setItem('theme',v);}catch(err){}applyTheme();drawRail();syncSeg();}
+ pop.querySelector(`.seg[data-k="${k}"] [data-v="${v}"]`)?.focus();
+});
+pop.addEventListener('keydown',e=>{const b=e.target.closest('.seg button');if(!b||!['ArrowRight','ArrowLeft'].includes(e.key))return;e.preventDefault();const bs=[...b.parentElement.children],i=bs.indexOf(b),n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.click();});
+
+
+/* ---------- interaction layer ---------- */
+const fine=matchMedia('(pointer:fine)').matches;
+/* rotating role line */
+const ROLES={en:["AI Researcher at JAIST","Working on NER and LLMs","Open to new-grad roles"],th:["นักวิจัย AI ที่ JAIST","ทำงานด้าน NER และ LLM","กำลังมองหางานสำหรับผู้จบใหม่"]};
+let ri=0;const rot=document.getElementById('rot');
+const setRole=()=>{rot.textContent=ROLES[lang][ri%3];};
+if(!calm)setInterval(()=>{if(document.hidden)return;rot.classList.add('out');setTimeout(()=>{ri++;setRole();rot.classList.remove('out');rot.classList.add('pre');void rot.offsetWidth;rot.classList.remove('pre');},450);},3200);
+/* avatar burst */
+const ava=document.getElementById('ava');
+const burst=()=>{const r=ava.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cols=['var(--brand)','var(--accent)','var(--soft)','var(--ink)'];
+ if(calm){toast(lang==='th'?'สวัสดี!':'Hi there!');return;}
+ for(let i=0;i<16;i++){const b=document.createElement('i');b.className='bit';const a=i/16*Math.PI*2,d=60+Math.random()*60;b.style.cssText=`left:${cx}px;top:${cy}px;background:${cols[i%4]};--tx:${Math.cos(a)*d}px;--ty:${Math.sin(a)*d}px;--r:${Math.random()*360}deg`;document.body.appendChild(b);setTimeout(()=>b.remove(),950);}
+ toast(lang==='th'?'สวัสดี!':'Hi there!');};
+ava.addEventListener('click',burst);ava.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();burst();}});
+/* toast */
+const toastEl=document.getElementById('toast');let tt;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),1800);}
+/* scroll progress and back to top */
+const prog=document.getElementById('prog'),totop=document.getElementById('totop');
+const onScroll=()=>{const h=document.documentElement,max=h.scrollHeight-h.clientHeight;const pp=max>0?(h.scrollTop/max).toFixed(3):0;prog.style.setProperty('--p',pp);totop.style.setProperty('--p',pp);const show=h.scrollTop>700;if(show){totop.hidden=false;requestAnimationFrame(()=>totop.classList.add('on'));}else totop.classList.remove('on');};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+totop.addEventListener('click',()=>{totop.classList.remove('go');void totop.offsetWidth;totop.classList.add('go');scrollTo({top:0,behavior:calm?'auto':'smooth'});});
+/* reveal on scroll */
+const revObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revObs.unobserve(en.target);}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+const markReveal=()=>{document.querySelectorAll('main .brk,.intro li,.org,.card,.links,details.job,.gh,.rail,.proj,.talk,.figs,.term,.cv,.ar,.gi').forEach((el,i)=>{if(el.classList.contains('rv'))return;el.classList.add('rv');const sib=[...el.parentElement.children].indexOf(el);el.style.setProperty('--rd',Math.min(sib,6)*60+'ms');revObs.observe(el);});};
+const ghEl=document.getElementById('gh');
+const ghObs2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){ghEl.classList.add('in');ghObs2.disconnect();}}),{threshold:.3});ghObs2.observe(ghEl);
+/* project previews: play on hover (mouse) or when in view (touch) */
+const playOn=(shot,on)=>{shot.classList.toggle('play',on&&!calm);if(on&&!calm){shot.querySelectorAll('animateMotion').forEach(m=>{try{m.beginElement();}catch(e){}});}};
+const visObs=new IntersectionObserver(es=>es.forEach(en=>playOn(en.target,en.intersectionRatio>.6)),{threshold:[0,.6]});
+const wireShots=()=>document.querySelectorAll('.shot').forEach(sh=>{
+ if(sh.dataset.w)return;sh.dataset.w=1;
+ if(fine){
+  sh.addEventListener('pointerenter',()=>playOn(sh,true));
+  sh.addEventListener('pointerleave',()=>{playOn(sh,false);sh.style.transform='';});
+  sh.addEventListener('pointermove',e=>{const r=sh.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;sh.style.setProperty('--mx',x*100+'%');sh.style.setProperty('--my',y*100+'%');if(!calm)sh.style.transform=`perspective(900px) rotateX(${(.5-y)*6}deg) rotateY(${(x-.5)*8}deg) translateY(-3px)`;});
+ }else visObs.observe(sh);
+});
+/* copy email gets a toast too */
+document.getElementById('copy').addEventListener('click',()=>toast(L('copied')));
+document.getElementById('copy2').addEventListener('click',()=>toast(L('copied')));
+
+/* routing: #home, #projects, #research, #talks, #resume */
+const views=['home','projects','research','talks','resume'];
+function show(v){
+ views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('.nav a').forEach(a=>{a.classList.toggle('on',a.dataset.v===v);if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ if(v==='home')drawRail();
+ if(v==='research'){countUp();fillBars(document.querySelector('[role=tabpanel]:not([hidden])'));}
+}
+const route=()=>{
+ let h=location.hash.slice(1);
+ if(h==='contact'){show('home');document.getElementById('contact').scrollIntoView({behavior:calm?'auto':'smooth'});return;}
+ if(!views.includes(h))h='home';
+ show(h);scrollTo({top:0,behavior:'auto'});
+};
+applyLang();
+addEventListener('hashchange',route);route();
+}
+</script>
+<script>(()=>{const n=document.querySelector('.nav');if(!n)return;const f=()=>n.classList.toggle('more',n.scrollLeft+n.clientWidth<n.scrollWidth-4);n.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);new ResizeObserver(f).observe(n);f();})();</script>
+</body>
+</html>
